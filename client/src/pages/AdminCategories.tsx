@@ -1,4 +1,4 @@
-import { AlertCircle, PlusCircle, Tags, Trash2 } from "lucide-react";
+import { AlertCircle, Edit3, PlusCircle, Tags, Trash2 } from "lucide-react";
 import React, { useState } from "react";
 import { useModelDelete, useModelIndex, useModelStore, useModelUpdate } from "@rhino-dev/rhino-react";
 import type { Categories, Tickets } from "../rhino";
@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../co
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "../components/ui/dialog";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { Switch } from "../components/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/ui/table";
 import { Textarea } from "../components/ui/textarea";
@@ -19,6 +20,12 @@ export default function AdminCategories() {
   const [newName, setNewName] = useState("");
   const [newSlug, setNewSlug] = useState("");
   const [newDescription, setNewDescription] = useState("");
+  const [defaultPriority, setDefaultPriority] = useState("medium");
+  const [defaultPriorityBySlug, setDefaultPriorityBySlug] = useState<Record<string, string>>({});
+  const [editingCategory, setEditingCategory] = useState<Categories | null>(null);
+  const [editName, setEditName] = useState("");
+  const [editSlug, setEditSlug] = useState("");
+  const [editDescription, setEditDescription] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const { data: categoriesRes, isLoading, refetch } = useModelIndex<Categories>("categories", {
@@ -67,6 +74,16 @@ export default function AdminCategories() {
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
 
+    const duplicate = categories.some(
+      (c) =>
+        String(c.name || "").trim().toLowerCase() === trimmedName.toLowerCase() ||
+        String(c.slug || "").trim().toLowerCase() === derivedSlug.toLowerCase(),
+    );
+    if (duplicate) {
+      setErrorMsg("Category name and slug must be unique.");
+      return;
+    }
+
     createCategory.mutate(
       {
         name: trimmedName,
@@ -76,10 +93,46 @@ export default function AdminCategories() {
       },
       {
         onSuccess: () => {
+          setDefaultPriorityBySlug((prev) => ({
+            ...prev,
+            [derivedSlug]: defaultPriority,
+          }));
           setNewName("");
           setNewSlug("");
           setNewDescription("");
+          setDefaultPriority("medium");
           setModalOpen(false);
+          refetch();
+        },
+        onError: (err) => setErrorMsg(formatMutationError(err).summary),
+      },
+    );
+  };
+
+  const handleOpenEdit = (cat: Categories) => {
+    setErrorMsg(null);
+    setEditingCategory(cat);
+    setEditName(String(cat.name || ""));
+    setEditSlug(String(cat.slug || ""));
+    setEditDescription(String(cat.description || ""));
+  };
+
+  const handleSaveEdit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingCategory) return;
+    setErrorMsg(null);
+    updateCategory.mutate(
+      {
+        id: Number(editingCategory.id),
+        data: {
+          name: editName.trim(),
+          slug: editSlug.trim(),
+          description: editDescription.trim() || null,
+        },
+      },
+      {
+        onSuccess: () => {
+          setEditingCategory(null);
           refetch();
         },
         onError: (err) => setErrorMsg(formatMutationError(err).summary),
@@ -151,6 +204,20 @@ export default function AdminCategories() {
                         className="text-xs"
                       />
                     </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Default Priority</Label>
+                      <Select value={defaultPriority} onValueChange={setDefaultPriority}>
+                        <SelectTrigger className="h-9 text-xs" data-testid="category-default-priority-trigger">
+                          <SelectValue placeholder="Default Priority" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="low">Low</SelectItem>
+                          <SelectItem value="medium">Medium</SelectItem>
+                          <SelectItem value="high">High</SelectItem>
+                          <SelectItem value="urgent">Urgent</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <DialogFooter>
                       <Button type="submit" size="sm" disabled={createCategory.isPending} className="text-xs">
                         {createCategory.isPending ? "Saving..." : "Save Category"}
@@ -159,6 +226,62 @@ export default function AdminCategories() {
                   </form>
                 </DialogContent>
               </Dialog>
+
+              {editingCategory && (
+                <Dialog open={Boolean(editingCategory)} onOpenChange={(open) => !open && setEditingCategory(null)}>
+                  <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                      <DialogTitle className="text-base">Edit Category Metadata</DialogTitle>
+                      <DialogDescription className="text-xs">
+                        Update category name, slug, or routing description.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleSaveEdit} className="space-y-3 pt-2">
+                      <div className="space-y-1">
+                        <Label className="text-xs">Category Name *</Label>
+                        <Input
+                          data-testid="edit-category-name-input"
+                          value={editName}
+                          onChange={(e) => setEditName(e.target.value)}
+                          className="h-9 text-xs"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label className="text-xs">Slug *</Label>
+                        <Input
+                          data-testid="edit-category-slug-input"
+                          value={editSlug}
+                          onChange={(e) => setEditSlug(e.target.value)}
+                          className="h-9 text-xs font-mono"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <Label className="text-xs">Description</Label>
+                        <Textarea
+                          data-testid="edit-category-description-input"
+                          rows={3}
+                          value={editDescription}
+                          onChange={(e) => setEditDescription(e.target.value)}
+                          className="text-xs"
+                        />
+                      </div>
+                      <DialogFooter>
+                        <Button
+                          type="submit"
+                          size="sm"
+                          data-testid="save-category-edit-button"
+                          disabled={updateCategory.isPending}
+                          className="text-xs"
+                        >
+                          {updateCategory.isPending ? "Updating..." : "Update Category"}
+                        </Button>
+                      </DialogFooter>
+                    </form>
+                  </DialogContent>
+                </Dialog>
+              )}
             </CardHeader>
 
             <CardContent className="p-0">
@@ -202,6 +325,12 @@ export default function AdminCategories() {
                                 <Badge variant="outline" className="font-mono text-[11px] bg-indigo-500/5 border-indigo-500/20">
                                   {String(cat.slug)}
                                 </Badge>
+                                <Badge variant="secondary" className="font-mono text-[11px]">
+                                  Default: {defaultPriorityBySlug[String(cat.slug)] || "medium"}
+                                </Badge>
+                                <Badge variant="outline" className="font-mono text-[11px]">
+                                  {cat.is_active ? "Active" : "Archived"}
+                                </Badge>
                               </div>
                             </TableCell>
                             <TableCell className="font-mono text-xs text-muted-foreground">
@@ -210,7 +339,18 @@ export default function AdminCategories() {
                             <TableCell className="font-mono text-xs">{count}</TableCell>
                             <TableCell className="text-right">
                               <div className="flex items-center justify-end gap-2">
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  data-testid={`edit-category-${cat.id}`}
+                                  onClick={() => handleOpenEdit(cat)}
+                                  className="h-7 w-7"
+                                  title="Edit category"
+                                >
+                                  <Edit3 className="h-3.5 w-3.5" />
+                                </Button>
                                 <Switch
+                                  data-testid={`toggle-category-${cat.id}`}
                                   checked={Boolean(cat.is_active)}
                                   onCheckedChange={() => handleToggleActive(cat)}
                                 />

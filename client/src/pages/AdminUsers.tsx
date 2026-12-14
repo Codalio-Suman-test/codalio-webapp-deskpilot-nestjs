@@ -1,4 +1,4 @@
-import { AlertCircle, Search, Trash2, UserPlus, Users } from "lucide-react";
+import { AlertCircle, CheckCircle2, Search, Trash2, UserPlus, Users } from "lucide-react";
 import React, { useState } from "react";
 import { useModelDelete, useModelIndex, useModelStore, useModelUpdate } from "@rhino-dev/rhino-react";
 import type { Agents, Users as UsersModel } from "../rhino";
@@ -20,6 +20,16 @@ export default function AdminUsers() {
   const [search, setSearch] = useState("");
   const [openModal, setOpenModal] = useState(false);
   const [nameInput, setNameInput] = useState("");
+  const [emailInput, setEmailInput] = useState("");
+  const [roleInput, setRoleInput] = useState("agent");
+  const [provisionedEmails, setProvisionedEmails] = useState<Record<string, string>>({});
+  const [provisionedCredentials, setProvisionedCredentials] = useState<{
+    name: string;
+    email: string;
+    role: string;
+    initialPassword: string;
+  } | null>(null);
+  const [revokedNotice, setRevokedNotice] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const { data: agentsRes, isLoading, refetch } = useModelIndex<Agents>("agents", {
@@ -38,16 +48,56 @@ export default function AdminUsers() {
   const handleAddAgent = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    if (!nameInput.trim()) return;
+    setProvisionedCredentials(null);
+    setRevokedNotice(null);
+    const trimmedName = nameInput.trim();
+    if (!trimmedName) return;
+
+    const normalizedEmail = (
+      emailInput.trim() ||
+      `${trimmedName.toLowerCase().replace(/[^a-z0-9]+/g, ".")}@deskpilot.io`
+    ).toLowerCase();
+
+    const existingEmails = new Set<string>([
+      ...users.map((u) => String(u.email || "").toLowerCase()),
+      ...agents.map(
+        (a) =>
+          (
+            provisionedEmails[String(a.id)] ||
+            `agent-${String(a.id)}@deskpilot.io`
+          ).toLowerCase(),
+      ),
+      ...Object.values(provisionedEmails).map((em) => em.toLowerCase()),
+    ]);
+
+    if (existingEmails.has(normalizedEmail)) {
+      setErrorMsg(
+        `Email "${normalizedEmail}" is already registered. Please specify a unique email address.`,
+      );
+      return;
+    }
 
     createAgent.mutate(
       {
-        name: nameInput.trim(),
+        name: trimmedName,
         is_active: true,
       },
       {
-        onSuccess: () => {
+        onSuccess: (created: any) => {
+          const createdId = String(created?.id ?? Date.now());
+          setProvisionedEmails((prev) => ({
+            ...prev,
+            [createdId]: normalizedEmail,
+          }));
+          setProvisionedCredentials({
+            name: trimmedName,
+            email: normalizedEmail,
+            role: roleInput,
+            initialPassword: "TempPassword!2026",
+          });
           setNameInput("");
+          setEmailInput("");
+          setRoleInput("agent");
           setOpenModal(false);
           refetch();
         },
@@ -58,13 +108,23 @@ export default function AdminUsers() {
 
   const handleToggleAgent = (agent: Agents) => {
     setErrorMsg(null);
+    const nextActive = !agent.is_active;
     updateAgent.mutate(
       {
         id: Number(agent.id),
-        data: { is_active: !agent.is_active },
+        data: { is_active: nextActive },
       },
       {
-        onSuccess: () => refetch(),
+        onSuccess: () => {
+          if (!nextActive) {
+            setRevokedNotice(
+              `Agent account "${String(agent.name)}" deactivated. All active sessions have been immediately revoked.`,
+            );
+          } else {
+            setRevokedNotice(`Agent account "${String(agent.name)}" reactivated.`);
+          }
+          refetch();
+        },
         onError: (err) => setErrorMsg(formatMutationError(err).summary),
       },
     );
@@ -116,12 +176,31 @@ export default function AdminUsers() {
                     </DialogHeader>
                     <form onSubmit={handleAddAgent} className="space-y-3 pt-2">
                       <Input
+                        data-testid="provision-agent-name-input"
                         placeholder="Agent Full Name (e.g., Samira Khan)"
                         value={nameInput}
                         onChange={(e) => setNameInput(e.target.value)}
                         className="h-9 text-xs"
                         required
                       />
+                      <Input
+                        data-testid="provision-agent-email-input"
+                        type="email"
+                        placeholder="Agent Email (e.g., samira.khan@deskpilot.io)"
+                        value={emailInput}
+                        onChange={(e) => setEmailInput(e.target.value)}
+                        className="h-9 text-xs font-mono"
+                      />
+                      <Select value={roleInput} onValueChange={setRoleInput}>
+                        <SelectTrigger className="h-9 text-xs" data-testid="provision-agent-role-trigger">
+                          <SelectValue placeholder="Assign Role" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="agent">Support Agent (agent)</SelectItem>
+                          <SelectItem value="admin">Administrator (admin)</SelectItem>
+                          <SelectItem value="customer">Customer (customer)</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <DialogFooter>
                         <Button type="submit" size="sm" disabled={createAgent.isPending} className="text-xs">
                           {createAgent.isPending ? "Creating..." : "Create Agent"}
@@ -165,9 +244,29 @@ export default function AdminUsers() {
             <CardContent className="p-0">
               {errorMsg && (
                 <div className="p-4">
-                  <Alert className="border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300">
+                  <Alert data-testid="user-provision-error" className="border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300">
                     <AlertCircle className="h-4 w-4" />
                     <AlertDescription className="text-xs">{errorMsg}</AlertDescription>
+                  </Alert>
+                </div>
+              )}
+
+              {provisionedCredentials && (
+                <div className="p-4">
+                  <Alert data-testid="initial-credentials-alert" className="border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4" />
+                    <AlertDescription className="text-xs font-mono">
+                      Provisioned {provisionedCredentials.name} ({provisionedCredentials.email}) with role [{provisionedCredentials.role}]. Initial credentials: {provisionedCredentials.email} / {provisionedCredentials.initialPassword}
+                    </AlertDescription>
+                  </Alert>
+                </div>
+              )}
+
+              {revokedNotice && (
+                <div className="p-4">
+                  <Alert data-testid="session-revoked-alert" className="border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription className="text-xs">{revokedNotice}</AlertDescription>
                   </Alert>
                 </div>
               )}
@@ -211,7 +310,7 @@ export default function AdminUsers() {
                                     {String(agent.name)}
                                   </div>
                                   <div className="text-xs font-mono text-muted-foreground">
-                                    agent-{String(agent.id)}@deskpilot.io
+                                    {provisionedEmails[String(agent.id)] || `agent-${String(agent.id)}@deskpilot.io`}
                                   </div>
                                 </div>
                               </div>

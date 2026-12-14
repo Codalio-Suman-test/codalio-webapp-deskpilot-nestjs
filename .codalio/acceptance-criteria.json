@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "phase": 1,
+  "phase": 3,
   "criteria": [
     {
       "id": "AC-1.1",
@@ -1693,25 +1693,1464 @@
       ],
       "tested": false,
       "layer": "frontend"
+    },
+    {
+      "id": "AC-9.1",
+      "phase": 2,
+      "story_title": "Asynchronous AI Ticket Categorization & Draft Generation",
+      "user_story": "As a system, I want to process new ticket jobs in the background, inferring ticket category and generating an initial response draft with status transitions so that agents have automated triage suggestions and pre-drafted responses ready upon opening a ticket",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "The Laravel database queue worker (php artisan queue:work) transitions ticket AI status to 'Pending' upon claiming the job from the PostgreSQL jobs table",
+      "description": "The Laravel database queue worker (php artisan queue:work) transitions ticket AI status to 'Pending' upon claiming the job from the PostgreSQL jobs table",
+      "actor": "system",
+      "kind": "mutation",
+      "target_routes": [
+        "/api/demo-org/tickets/:id/ai/retry"
+      ],
+      "target_resources": [
+        "tickets",
+        "failed-jobs",
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "evidence": [
+        "server/src/ai/ticket-ai.service.ts",
+        "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "server/test/ai.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-9.2",
+      "phase": 2,
+      "story_title": "Asynchronous AI Ticket Categorization & Draft Generation",
+      "user_story": "As a system, I want to process new ticket jobs in the background, inferring ticket category and generating an initial response draft with status transitions so that agents have automated triage suggestions and pre-drafted responses ready upon opening a ticket",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "The worker analyzes ticket text using the configured AI provider (deterministic mock provider by default, or real LLM when API key is present in environment variables)",
+      "description": "The worker analyzes ticket text using the configured AI provider (deterministic mock provider by default, or real LLM when API key is present in environment variables)",
+      "actor": "system",
+      "kind": "behavior",
+      "target_routes": [
+        "/api/demo-org/tickets/:id/ai/retry"
+      ],
+      "target_resources": [
+        "tickets",
+        "failed-jobs",
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "evidence": [
+        "server/src/ai/ticket-ai.service.ts",
+        "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "server/test/ai.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-9.3",
+      "phase": 2,
+      "story_title": "Asynchronous AI Ticket Categorization & Draft Generation",
+      "user_story": "As a system, I want to process new ticket jobs in the background, inferring ticket category and generating an initial response draft with status transitions so that agents have automated triage suggestions and pre-drafted responses ready upon opening a ticket",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "On successful generation, ticket AI status updates to 'Ready', persisting the suggested category and draft reply text in PostgreSQL",
+      "description": "On successful generation, ticket AI status updates to 'Ready', persisting the suggested category and draft reply text in PostgreSQL",
+      "actor": "system",
+      "kind": "mutation",
+      "target_routes": [
+        "/api/demo-org/tickets/:id/ai/retry"
+      ],
+      "target_resources": [
+        "tickets",
+        "failed-jobs",
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "evidence": [
+        "server/src/ai/ticket-ai.service.ts",
+        "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "server/test/ai.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-9.4",
+      "phase": 2,
+      "story_title": "Asynchronous AI Ticket Categorization & Draft Generation",
+      "user_story": "As a system, I want to process new ticket jobs in the background, inferring ticket category and generating an initial response draft with status transitions so that agents have automated triage suggestions and pre-drafted responses ready upon opening a ticket",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "If AI generation encounters an error or timeout, AI status updates to 'Failed' with an error message and logs retry details in the failed_jobs table",
+      "description": "If AI generation encounters an error or timeout, AI status updates to 'Failed' with an error message and logs retry details in the failed_jobs table",
+      "actor": "system",
+      "kind": "mutation",
+      "target_routes": [
+        "/api/demo-org/tickets/:id/ai/retry"
+      ],
+      "target_resources": [
+        "tickets",
+        "failed-jobs",
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "evidence": [
+        "server/src/ai/ticket-ai.service.ts",
+        "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "server/test/ai.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-9.5",
+      "phase": 2,
+      "story_title": "Asynchronous AI Ticket Categorization & Draft Generation",
+      "user_story": "As a system, I want to process new ticket jobs in the background, inferring ticket category and generating an initial response draft with status transitions so that agents have automated triage suggestions and pre-drafted responses ready upon opening a ticket",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "Only system or admin can trigger background triage job retries via internal worker queues",
+      "description": "Only system or admin can trigger background triage job retries via internal worker queues",
+      "actor": "system",
+      "kind": "behavior",
+      "target_routes": [
+        "/api/demo-org/tickets/:id/ai/retry"
+      ],
+      "target_resources": [
+        "tickets",
+        "failed-jobs",
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "evidence": [
+        "server/src/ai/ticket-ai.service.ts",
+        "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "server/test/ai.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-9.6",
+      "phase": 2,
+      "story_title": "Asynchronous AI Ticket Categorization & Draft Generation",
+      "user_story": "As a system, I want to process new ticket jobs in the background, inferring ticket category and generating an initial response draft with status transitions so that agents have automated triage suggestions and pre-drafted responses ready upon opening a ticket",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "The data model stores ai draft content and the application uses it as described in this story.",
+      "description": "The data model stores ai draft content and the application uses it as described in this story.",
+      "actor": "system",
+      "kind": "behavior",
+      "target_routes": [
+        "/api/demo-org/tickets/:id/ai/retry"
+      ],
+      "target_resources": [
+        "tickets",
+        "failed-jobs",
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase2-3-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase2-3-acceptance.spec.ts"
+      ],
+      "evidence": [
+        "server/src/ai/ticket-ai.service.ts",
+        "server/src/__tests__/phase2-3-acceptance.spec.ts",
+        "server/test/ai.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-10.1",
+      "phase": 2,
+      "story_title": "Agent AI Draft Review, Edit, & Dispatch",
+      "user_story": "As a agent, I want to view AI draft status badges, inspect suggested categories, and edit or approve drafts in the reply composer so that I can respond to customer inquiries faster while maintaining human oversight and response accuracy",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "Only agent and admin can access /agent/tickets/[id] to review and edit AI-generated drafts",
+      "description": "Only agent and admin can access /agent/tickets/[id] to review and edit AI-generated drafts",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/components/AiCopilotCard.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-10.2",
+      "phase": 2,
+      "story_title": "Agent AI Draft Review, Edit, & Dispatch",
+      "user_story": "As a agent, I want to view AI draft status badges, inspect suggested categories, and edit or approve drafts in the reply composer so that I can respond to customer inquiries faster while maintaining human oversight and response accuracy",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "Ticket detail UI displays visual badges for AI draft status: 'Pending' (spinner), 'Ready' (green badge), or 'Failed' (red retry button)",
+      "description": "Ticket detail UI displays visual badges for AI draft status: 'Pending' (spinner), 'Ready' (green badge), or 'Failed' (red retry button)",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/components/AiCopilotCard.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-10.3",
+      "phase": 2,
+      "story_title": "Agent AI Draft Review, Edit, & Dispatch",
+      "user_story": "As a agent, I want to view AI draft status badges, inspect suggested categories, and edit or approve drafts in the reply composer so that I can respond to customer inquiries faster while maintaining human oversight and response accuracy",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "Clicking 'Insert Draft' or 'Use Draft' populates the agent reply composer with the generated text for editing",
+      "description": "Clicking 'Insert Draft' or 'Use Draft' populates the agent reply composer with the generated text for editing",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/components/AiCopilotCard.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-10.4",
+      "phase": 2,
+      "story_title": "Agent AI Draft Review, Edit, & Dispatch",
+      "user_story": "As a agent, I want to view AI draft status badges, inspect suggested categories, and edit or approve drafts in the reply composer so that I can respond to customer inquiries faster while maintaining human oversight and response accuracy",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "The agent can modify the suggested category and edit draft text before clicking 'Send Response'",
+      "description": "The agent can modify the suggested category and edit draft text before clicking 'Send Response'",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/components/AiCopilotCard.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-10.5",
+      "phase": 2,
+      "story_title": "Agent AI Draft Review, Edit, & Dispatch",
+      "user_story": "As a agent, I want to view AI draft status badges, inspect suggested categories, and edit or approve drafts in the reply composer so that I can respond to customer inquiries faster while maintaining human oversight and response accuracy",
+      "key_feature": "Background AI Categorization & Reply Drafting",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /agent/tickets/[id]",
+      "description": "Unauthenticated users are redirected to /login when accessing /agent/tickets/[id]",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/components/AiCopilotCard.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-11.1",
+      "phase": 3,
+      "story_title": "Admin Category Taxonomy Management",
+      "user_story": "As a admin, I want to create, edit, list, and archive ticket categories so that tickets can be classified accurately according to our evolving support taxonomy",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Only admin can access /admin/categories to manage taxonomy categories",
+      "description": "Only admin can access /admin/categories to manage taxonomy categories",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/categories"
+      ],
+      "target_resources": [
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminCategories.tsx",
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-11.2",
+      "phase": 3,
+      "story_title": "Admin Category Taxonomy Management",
+      "user_story": "As a admin, I want to create, edit, list, and archive ticket categories so that tickets can be classified accurately according to our evolving support taxonomy",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Admin can create a category with a unique name, slug, description, and default priority",
+      "description": "Admin can create a category with a unique name, slug, description, and default priority",
+      "actor": "admin",
+      "kind": "mutation",
+      "target_routes": [
+        "/admin/categories"
+      ],
+      "target_resources": [
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminCategories.tsx",
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-11.3",
+      "phase": 3,
+      "story_title": "Admin Category Taxonomy Management",
+      "user_story": "As a admin, I want to create, edit, list, and archive ticket categories so that tickets can be classified accurately according to our evolving support taxonomy",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Admin can update category metadata or toggle active/archived state",
+      "description": "Admin can update category metadata or toggle active/archived state",
+      "actor": "admin",
+      "kind": "mutation",
+      "target_routes": [
+        "/admin/categories"
+      ],
+      "target_resources": [
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminCategories.tsx",
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-11.4",
+      "phase": 3,
+      "story_title": "Admin Category Taxonomy Management",
+      "user_story": "As a admin, I want to create, edit, list, and archive ticket categories so that tickets can be classified accurately according to our evolving support taxonomy",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Archived categories cannot be selected for new tickets but remain visible on historical tickets",
+      "description": "Archived categories cannot be selected for new tickets but remain visible on historical tickets",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/categories"
+      ],
+      "target_resources": [
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminCategories.tsx",
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-11.5",
+      "phase": 3,
+      "story_title": "Admin Category Taxonomy Management",
+      "user_story": "As a admin, I want to create, edit, list, and archive ticket categories so that tickets can be classified accurately according to our evolving support taxonomy",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /admin/categories",
+      "description": "Unauthenticated users are redirected to /login when accessing /admin/categories",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/categories"
+      ],
+      "target_resources": [
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminCategories.tsx",
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-12.1",
+      "phase": 3,
+      "story_title": "Admin Agent Account Provisioning & Role Management",
+      "user_story": "As a admin, I want to provision new support agent accounts and manage user roles so that staff members can access the agent workspace to triage and resolve customer tickets",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Only admin can access /admin/users to view and manage user accounts",
+      "description": "Only admin can access /admin/users to view and manage user accounts",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/users"
+      ],
+      "target_resources": [
+        "agents",
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminUsers.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-12.2",
+      "phase": 3,
+      "story_title": "Admin Agent Account Provisioning & Role Management",
+      "user_story": "As a admin, I want to provision new support agent accounts and manage user roles so that staff members can access the agent workspace to triage and resolve customer tickets",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Admin can provision a new agent user by specifying full name, email, and assigning the agent role",
+      "description": "Admin can provision a new agent user by specifying full name, email, and assigning the agent role",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/users"
+      ],
+      "target_resources": [
+        "agents",
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminUsers.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-12.3",
+      "phase": 3,
+      "story_title": "Admin Agent Account Provisioning & Role Management",
+      "user_story": "As a admin, I want to provision new support agent accounts and manage user roles so that staff members can access the agent workspace to triage and resolve customer tickets",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "System validates email uniqueness and displays or sends initial credentials",
+      "description": "System validates email uniqueness and displays or sends initial credentials",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/users"
+      ],
+      "target_resources": [
+        "agents",
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminUsers.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-12.4",
+      "phase": 3,
+      "story_title": "Admin Agent Account Provisioning & Role Management",
+      "user_story": "As a admin, I want to provision new support agent accounts and manage user roles so that staff members can access the agent workspace to triage and resolve customer tickets",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Admin can deactivate an agent account, immediately revoking active sessions",
+      "description": "Admin can deactivate an agent account, immediately revoking active sessions",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/users"
+      ],
+      "target_resources": [
+        "agents",
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminUsers.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-12.5",
+      "phase": 3,
+      "story_title": "Admin Agent Account Provisioning & Role Management",
+      "user_story": "As a admin, I want to provision new support agent accounts and manage user roles so that staff members can access the agent workspace to triage and resolve customer tickets",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /admin/users",
+      "description": "Unauthenticated users are redirected to /login when accessing /admin/users",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/users"
+      ],
+      "target_resources": [
+        "agents",
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminUsers.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-13.1",
+      "phase": 3,
+      "story_title": "Admin Operational Dashboard & Ticket Metrics",
+      "user_story": "As a admin, I want to view aggregate metrics of ticket volume grouped by status, category, and resolution trends so that I can identify bottlenecks, balance agent workload, and optimize support operations",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Only admin can access /admin/analytics and /admin dashboard views",
+      "description": "Only admin can access /admin/analytics and /admin dashboard views",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/analytics",
+        "/admin"
+      ],
+      "target_resources": [
+        "tickets",
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminAnalytics.tsx",
+        "client/src/pages/AdminOverview.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-13.2",
+      "phase": 3,
+      "story_title": "Admin Operational Dashboard & Ticket Metrics",
+      "user_story": "As a admin, I want to view aggregate metrics of ticket volume grouped by status, category, and resolution trends so that I can identify bottlenecks, balance agent workload, and optimize support operations",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Dashboard displays aggregate counts of tickets partitioned by status (Open, In Progress, Resolved, Closed)",
+      "description": "Dashboard displays aggregate counts of tickets partitioned by status (Open, In Progress, Resolved, Closed)",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/analytics",
+        "/admin"
+      ],
+      "target_resources": [
+        "tickets",
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminAnalytics.tsx",
+        "client/src/pages/AdminOverview.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-13.3",
+      "phase": 3,
+      "story_title": "Admin Operational Dashboard & Ticket Metrics",
+      "user_story": "As a admin, I want to view aggregate metrics of ticket volume grouped by status, category, and resolution trends so that I can identify bottlenecks, balance agent workload, and optimize support operations",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Dashboard renders category distribution breakdown and average time-to-first-response metrics",
+      "description": "Dashboard renders category distribution breakdown and average time-to-first-response metrics",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/analytics",
+        "/admin"
+      ],
+      "target_resources": [
+        "tickets",
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminAnalytics.tsx",
+        "client/src/pages/AdminOverview.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-13.4",
+      "phase": 3,
+      "story_title": "Admin Operational Dashboard & Ticket Metrics",
+      "user_story": "As a admin, I want to view aggregate metrics of ticket volume grouped by status, category, and resolution trends so that I can identify bottlenecks, balance agent workload, and optimize support operations",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Admin can filter analytics metrics by date range (Today, Past 7 Days, Past 30 Days)",
+      "description": "Admin can filter analytics metrics by date range (Today, Past 7 Days, Past 30 Days)",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/analytics",
+        "/admin"
+      ],
+      "target_resources": [
+        "tickets",
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminAnalytics.tsx",
+        "client/src/pages/AdminOverview.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-13.5",
+      "phase": 3,
+      "story_title": "Admin Operational Dashboard & Ticket Metrics",
+      "user_story": "As a admin, I want to view aggregate metrics of ticket volume grouped by status, category, and resolution trends so that I can identify bottlenecks, balance agent workload, and optimize support operations",
+      "key_feature": "Admin Management & Operational Analytics",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /admin/analytics",
+      "description": "Unauthenticated users are redirected to /login when accessing /admin/analytics",
+      "actor": "admin",
+      "kind": "behavior",
+      "target_routes": [
+        "/admin/analytics",
+        "/admin"
+      ],
+      "target_resources": [
+        "tickets",
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminAnalytics.tsx",
+        "client/src/pages/AdminOverview.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-14.1",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Agent Workspace Queue & Drafts",
+      "user_story": "As a agent, I want the React frontend to periodically poll ticket endpoints in the background so that new ticket submissions, status changes, and AI draft completions appear in my workspace without manual page refreshes",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "Only agent and admin can access /agent/tickets and invoke GET /api/agent/tickets",
+      "description": "Only agent and admin can access /agent/tickets and invoke GET /api/agent/tickets",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets",
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-14.2",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Agent Workspace Queue & Drafts",
+      "user_story": "As a agent, I want the React frontend to periodically poll ticket endpoints in the background so that new ticket submissions, status changes, and AI draft completions appear in my workspace without manual page refreshes",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "The React frontend periodically polls GET /api/agent/tickets at configured intervals (e.g., every 5-10 seconds) while the queue view is active",
+      "description": "The React frontend periodically polls GET /api/agent/tickets at configured intervals (e.g., every 5-10 seconds) while the queue view is active",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets",
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-14.3",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Agent Workspace Queue & Drafts",
+      "user_story": "As a agent, I want the React frontend to periodically poll ticket endpoints in the background so that new ticket submissions, status changes, and AI draft completions appear in my workspace without manual page refreshes",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "When polling detects new tickets or status changes (Open, In Progress, Resolved, Closed), the queue UI refreshes automatically without full page reload",
+      "description": "When polling detects new tickets or status changes (Open, In Progress, Resolved, Closed), the queue UI refreshes automatically without full page reload",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets",
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-14.4",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Agent Workspace Queue & Drafts",
+      "user_story": "As a agent, I want the React frontend to periodically poll ticket endpoints in the background so that new ticket submissions, status changes, and AI draft completions appear in my workspace without manual page refreshes",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "On /agent/tickets/[id], polling periodically checks GET /api/agent/tickets/[id] for AI draft status transitions from 'Pending' to 'Ready' or 'Failed'",
+      "description": "On /agent/tickets/[id], polling periodically checks GET /api/agent/tickets/[id] for AI draft status transitions from 'Pending' to 'Ready' or 'Failed'",
+      "actor": "agent",
+      "kind": "mutation",
+      "target_routes": [
+        "/agent/tickets",
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-14.5",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Agent Workspace Queue & Drafts",
+      "user_story": "As a agent, I want the React frontend to periodically poll ticket endpoints in the background so that new ticket submissions, status changes, and AI draft completions appear in my workspace without manual page refreshes",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "Polling automatically pauses or throttles when the browser tab is hidden or inactive to conserve server resources",
+      "description": "Polling automatically pauses or throttles when the browser tab is hidden or inactive to conserve server resources",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets",
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-14.6",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Agent Workspace Queue & Drafts",
+      "user_story": "As a agent, I want the React frontend to periodically poll ticket endpoints in the background so that new ticket submissions, status changes, and AI draft completions appear in my workspace without manual page refreshes",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /agent/tickets",
+      "description": "Unauthenticated users are redirected to /login when accessing /agent/tickets",
+      "actor": "agent",
+      "kind": "behavior",
+      "target_routes": [
+        "/agent/tickets",
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-15.1",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Customer Ticket Status & Replies",
+      "user_story": "As a customer, I want the React portal frontend to periodically poll for ticket updates while I view my ticket so that I receive agent replies and ticket status updates without having to manually refresh the page",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "Only customer can access /portal/tickets/[id] and poll GET /api/portal/tickets/[id]",
+      "description": "Only customer can access /portal/tickets/[id] and poll GET /api/portal/tickets/[id]",
+      "actor": "customer",
+      "kind": "behavior",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-15.2",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Customer Ticket Status & Replies",
+      "user_story": "As a customer, I want the React portal frontend to periodically poll for ticket updates while I view my ticket so that I receive agent replies and ticket status updates without having to manually refresh the page",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "The React portal frontend periodically polls GET /api/portal/tickets/[id] while the ticket detail view remains open",
+      "description": "The React portal frontend periodically polls GET /api/portal/tickets/[id] while the ticket detail view remains open",
+      "actor": "customer",
+      "kind": "behavior",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-15.3",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Customer Ticket Status & Replies",
+      "user_story": "As a customer, I want the React portal frontend to periodically poll for ticket updates while I view my ticket so that I receive agent replies and ticket status updates without having to manually refresh the page",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "When an agent submits a new reply, polling retrieves the new message and appends it to the chronological message thread",
+      "description": "When an agent submits a new reply, polling retrieves the new message and appends it to the chronological message thread",
+      "actor": "customer",
+      "kind": "behavior",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-15.4",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Customer Ticket Status & Replies",
+      "user_story": "As a customer, I want the React portal frontend to periodically poll for ticket updates while I view my ticket so that I receive agent replies and ticket status updates without having to manually refresh the page",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "When an agent updates ticket status (e.g., In Progress, Resolved, Closed), the status badge and banner update automatically upon the next poll response",
+      "description": "When an agent updates ticket status (e.g., In Progress, Resolved, Closed), the status badge and banner update automatically upon the next poll response",
+      "actor": "customer",
+      "kind": "mutation",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-15.5",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Customer Ticket Status & Replies",
+      "user_story": "As a customer, I want the React portal frontend to periodically poll for ticket updates while I view my ticket so that I receive agent replies and ticket status updates without having to manually refresh the page",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "Polling terminates when the customer navigates away from the ticket view or closes the browser tab",
+      "description": "Polling terminates when the customer navigates away from the ticket view or closes the browser tab",
+      "actor": "customer",
+      "kind": "behavior",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-15.6",
+      "phase": 2,
+      "story_title": "Client-Side Polling for Customer Ticket Status & Replies",
+      "user_story": "As a customer, I want the React portal frontend to periodically poll for ticket updates while I view my ticket so that I receive agent replies and ticket status updates without having to manually refresh the page",
+      "key_feature": "HTTP Polling for Status & Draft Updates",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /portal/tickets/[id]",
+      "description": "Unauthenticated users are redirected to /login when accessing /portal/tickets/[id]",
+      "actor": "customer",
+      "kind": "behavior",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase2-3-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase2-3-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
     }
   ],
   "compliance": {
     "implemented": 0,
-    "partial": 44,
+    "partial": 15,
     "missing": 0,
     "planned": 0,
     "by_layer": {
       "backend": {
-        "total": 8,
+        "total": 0,
         "tested": 0,
         "implemented": 0,
-        "untested": 8
+        "untested": 0
       },
       "frontend": {
-        "total": 36,
+        "total": 15,
         "tested": 0,
         "implemented": 0,
-        "untested": 36
+        "untested": 15
       },
       "e2e": {
         "total": 0,
@@ -1720,31 +3159,59 @@
         "untested": 0
       }
     },
-    "total": 44,
+    "total": 15,
     "score": 50.0,
     "gates": [
       {
         "name": "backend",
-        "status": "passed",
+        "status": "missing",
         "artifact": ".codalio/backend-gate.json",
-        "failures": []
+        "failures": [
+          "required backend gate result is missing"
+        ]
       },
       {
         "name": "frontend",
-        "status": "passed",
+        "status": "missing",
         "artifact": ".codalio/frontend-gate.json",
-        "failures": []
+        "failures": [
+          "required frontend gate result is missing"
+        ]
       },
       {
         "name": "runtime",
-        "status": "passed",
+        "status": "missing",
         "artifact": ".codalio/runtime-smoke.json",
-        "failures": []
+        "failures": [
+          "required runtime gate result is missing"
+        ]
       }
     ],
-    "phase": 1,
-    "earlier_phases": []
+    "phase": 3,
+    "earlier_phases": [
+      {
+        "phase": 1,
+        "total": 44,
+        "passing": 0
+      },
+      {
+        "phase": 2,
+        "total": 23,
+        "passing": 0
+      }
+    ]
   },
-  "earlier_phases": [],
-  "updated_at": "2026-12-14T19:10:56.081411+00:00"
+  "earlier_phases": [
+    {
+      "phase": 1,
+      "total": 44,
+      "passing": 0
+    },
+    {
+      "phase": 2,
+      "total": 23,
+      "passing": 0
+    }
+  ],
+  "updated_at": "2026-12-14T21:06:52.158009+00:00"
 }
