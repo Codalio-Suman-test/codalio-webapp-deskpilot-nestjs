@@ -1,0 +1,44 @@
+model: Agent
+slug: agents
+table: agents
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: true
+columns:
+  user_id:
+    type: integer
+    nullable: true
+  name:
+    type: string
+    nullable: false
+  is_active:
+    type: boolean
+    nullable: false
+    default: true
+relationships:
+  organization:
+    type: belongsTo
+    model: Organization
+  user:
+    type: belongsTo
+    model: User
+  tickets:
+    type: hasMany
+    model: Ticket
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: [user_id, name, is_active]
+    update_fields: [user_id, name, is_active]
+  agent:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []
+  customer:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []

@@ -1,0 +1,48 @@
+model: FailedJob
+slug: failed-jobs
+table: failed_jobs
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+columns:
+  uuid:
+    type: string
+    nullable: false
+  connection:
+    type: text
+    nullable: false
+    default: database
+  queue:
+    type: text
+    nullable: false
+    default: default
+  payload:
+    type: text
+    nullable: false
+  exception:
+    type: text
+    nullable: false
+  failed_at:
+    type: datetime
+    nullable: true
+relationships:
+  organization:
+    type: belongsTo
+    model: Organization
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: [uuid, connection, queue, payload, exception, failed_at]
+    update_fields: [uuid, connection, queue, payload, exception, failed_at]
+  agent:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []
+  customer:
+    actions: []
+    show_fields: []
+    create_fields: []
+    update_fields: []

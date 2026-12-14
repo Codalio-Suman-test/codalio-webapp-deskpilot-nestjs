@@ -1,0 +1,39 @@
+{
+  "handlers": [],
+  "gaps": [
+    {
+      "id": "B1",
+      "kind": "handler-prop-never-passed",
+      "file": "components/LivePollingIndicator.tsx",
+      "component": "LivePollingIndicator",
+      "prop": "onPoll",
+      "evidence": "LivePollingIndicator declares onPoll and every place that renders it leaves it out, so the interaction does nothing",
+      "optional": false
+    },
+    {
+      "id": "B2",
+      "kind": "handler-prop-never-passed",
+      "file": "components/RoleSwitcherBar.tsx",
+      "component": "RoleSwitcherBar",
+      "prop": "onRoleChange",
+      "evidence": "RoleSwitcherBar declares onRoleChange and every place that renders it leaves it out, so the interaction does nothing",
+      "optional": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "B1",
+      "kind": "handler-prop-never-passed",
+      "target": "components/LivePollingIndicator.tsx",
+      "summary": "LivePollingIndicator declares onPoll and every place that renders it leaves it out, so the interaction does nothing",
+      "optional": false
+    },
+    {
+      "id": "B2",
+      "kind": "handler-prop-never-passed",
+      "target": "components/RoleSwitcherBar.tsx",
+      "summary": "RoleSwitcherBar declares onRoleChange and every place that renders it leaves it out, so the interaction does nothing",
+      "optional": false
+    }
+  ]
+}

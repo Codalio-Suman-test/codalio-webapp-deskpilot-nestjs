@@ -1,0 +1,1750 @@
+{
+  "version": 1,
+  "phase": 1,
+  "criteria": [
+    {
+      "id": "AC-1.1",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Guest users can view preset demo login buttons for Customer, Agent, and Admin on /login without an account",
+      "description": "Guest users can view preset demo login buttons for Customer, Agent, and Admin on /login without an account",
+      "actor": "guest",
+      "kind": "access",
+      "target_routes": [
+        "/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-1.2",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Clicking a demo preset button automatically authenticates the session and sets the appropriate user role in the session",
+      "description": "Clicking a demo preset button automatically authenticates the session and sets the appropriate user role in the session",
+      "actor": "guest",
+      "kind": "mutation",
+      "target_routes": [
+        "/login",
+        "/api/auth/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-1.3",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Redirects the user to /portal for customer, /agent/tickets for agent, and /admin for admin upon authentication",
+      "description": "Redirects the user to /portal for customer, /agent/tickets for agent, and /admin for admin upon authentication",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/login",
+        "/portal",
+        "/agent/tickets",
+        "/admin"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-1.4",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Invalid or malformed credentials display a clear inline authentication error message on /login",
+      "description": "Invalid or malformed credentials display a clear inline authentication error message on /login",
+      "actor": "guest",
+      "kind": "validation",
+      "target_routes": [
+        "/login",
+        "/api/auth/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-1.5",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Authenticated users are redirected away from /login to their corresponding role dashboard",
+      "description": "Authenticated users are redirected away from /login to their corresponding role dashboard",
+      "actor": "customer",
+      "kind": "redirect",
+      "target_routes": [
+        "/login",
+        "/portal",
+        "/agent/tickets",
+        "/admin"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-1.6",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "The data model stores approved and the application uses it as described in this story.",
+      "description": "The data model stores approved and the application uses it as described in this story.",
+      "actor": "guest",
+      "kind": "data_model",
+      "target_routes": [
+        "/api/auth/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/prisma/schema.prisma",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-1.7",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "The data model stores profile completed and the application uses it as described in this story.",
+      "description": "The data model stores profile completed and the application uses it as described in this story.",
+      "actor": "guest",
+      "kind": "data_model",
+      "target_routes": [
+        "/api/auth/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/prisma/schema.prisma",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-1.8",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "The data model stores exception and the application uses it as described in this story.",
+      "description": "The data model stores exception and the application uses it as described in this story.",
+      "actor": "admin",
+      "kind": "data_model",
+      "target_routes": [
+        "/api/health"
+      ],
+      "target_resources": [
+        "failed-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/prisma/schema.prisma",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-1.9",
+      "phase": 1,
+      "story_title": "One-Click Demo Authentication & Role Presets",
+      "user_story": "As a guest, I want to click pre-filled demo login buttons for Customer, Agent, or Admin so that I can immediately evaluate DeskPilot role-specific features without manual account creation",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "The data model stores attempts and the application uses it as described in this story.",
+      "description": "The data model stores attempts and the application uses it as described in this story.",
+      "actor": "admin",
+      "kind": "data_model",
+      "target_routes": [
+        "/api/health"
+      ],
+      "target_resources": [
+        "database-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/prisma/schema.prisma",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-2.1",
+      "phase": 1,
+      "story_title": "Standard Credentials Authentication & Session Logout",
+      "user_story": "As a guest, I want to securely sign in with email and password and end my active session via logout so that my account and ticket data remain secure across shared or private devices",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Guest users can enter registered email and password on /login to authenticate their session",
+      "description": "Guest users can enter registered email and password on /login to authenticate their session",
+      "actor": "guest",
+      "kind": "mutation",
+      "target_routes": [
+        "/login",
+        "/api/auth/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-2.2",
+      "phase": 1,
+      "story_title": "Standard Credentials Authentication & Session Logout",
+      "user_story": "As a guest, I want to securely sign in with email and password and end my active session via logout so that my account and ticket data remain secure across shared or private devices",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Unauthenticated users are redirected to /login when accessing protected routes under /portal, /agent, or /admin",
+      "description": "Unauthenticated users are redirected to /login when accessing protected routes under /portal, /agent, or /admin",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/portal",
+        "/agent",
+        "/admin",
+        "/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/App.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-2.3",
+      "phase": 1,
+      "story_title": "Standard Credentials Authentication & Session Logout",
+      "user_story": "As a guest, I want to securely sign in with email and password and end my active session via logout so that my account and ticket data remain secure across shared or private devices",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Only customer, agent, or admin roles can initiate a session termination via the sign-out action",
+      "description": "Only customer, agent, or admin roles can initiate a session termination via the sign-out action",
+      "actor": "customer",
+      "kind": "mutation",
+      "target_routes": [
+        "/api/auth/logout"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/components/Layout.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-2.4",
+      "phase": 1,
+      "story_title": "Standard Credentials Authentication & Session Logout",
+      "user_story": "As a guest, I want to securely sign in with email and password and end my active session via logout so that my account and ticket data remain secure across shared or private devices",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Terminating a session invalidates the authentication session cookie and redirects the user to /login",
+      "description": "Terminating a session invalidates the authentication session cookie and redirects the user to /login",
+      "actor": "customer",
+      "kind": "redirect",
+      "target_routes": [
+        "/login",
+        "/api/auth/logout"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/components/Layout.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-2.5",
+      "phase": 1,
+      "story_title": "Standard Credentials Authentication & Session Logout",
+      "user_story": "As a guest, I want to securely sign in with email and password and end my active session via logout so that my account and ticket data remain secure across shared or private devices",
+      "key_feature": "Role-Based Access & Quick Demo Logins",
+      "criterion": "Submitting an incorrect password displays 'Invalid email or password' without revealing account existence",
+      "description": "Submitting an incorrect password displays 'Invalid email or password' without revealing account existence",
+      "actor": "guest",
+      "kind": "validation",
+      "target_routes": [
+        "/login",
+        "/api/auth/login"
+      ],
+      "target_resources": [
+        "users"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/Login.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-3.1",
+      "phase": 1,
+      "story_title": "Customer Ticket Submission",
+      "user_story": "As a customer, I want to submit a new support ticket with a subject, detailed description, and priority level so that the support team has the necessary context to troubleshoot and resolve my problem",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Only customer can access /portal/tickets/new to create support tickets",
+      "description": "Only customer can access /portal/tickets/new to create support tickets",
+      "actor": "customer",
+      "kind": "access",
+      "target_routes": [
+        "/portal/tickets/new"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-3.2",
+      "phase": 1,
+      "story_title": "Customer Ticket Submission",
+      "user_story": "As a customer, I want to submit a new support ticket with a subject, detailed description, and priority level so that the support team has the necessary context to troubleshoot and resolve my problem",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Submitting a ticket requires non-empty subject, description, and selected priority (Low, Normal, High, Urgent)",
+      "description": "Submitting a ticket requires non-empty subject, description, and selected priority (Low, Normal, High, Urgent)",
+      "actor": "customer",
+      "kind": "mutation",
+      "target_routes": [
+        "/portal/tickets/new"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-3.3",
+      "phase": 1,
+      "story_title": "Customer Ticket Submission",
+      "user_story": "As a customer, I want to submit a new support ticket with a subject, detailed description, and priority level so that the support team has the necessary context to troubleshoot and resolve my problem",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Successful creation redirects customer to /portal/tickets/[id] with status initialized to 'Open'",
+      "description": "Successful creation redirects customer to /portal/tickets/[id] with status initialized to 'Open'",
+      "actor": "customer",
+      "kind": "redirect",
+      "target_routes": [
+        "/portal/tickets/new",
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-3.4",
+      "phase": 1,
+      "story_title": "Customer Ticket Submission",
+      "user_story": "As a customer, I want to submit a new support ticket with a subject, detailed description, and priority level so that the support team has the necessary context to troubleshoot and resolve my problem",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Validation errors are displayed inline if required fields are missing or exceed character limits",
+      "description": "Validation errors are displayed inline if required fields are missing or exceed character limits",
+      "actor": "customer",
+      "kind": "validation",
+      "target_routes": [
+        "/portal/tickets/new"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerNewTicket.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-3.5",
+      "phase": 1,
+      "story_title": "Customer Ticket Submission",
+      "user_story": "As a customer, I want to submit a new support ticket with a subject, detailed description, and priority level so that the support team has the necessary context to troubleshoot and resolve my problem",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /portal/tickets/new",
+      "description": "Unauthenticated users are redirected to /login when accessing /portal/tickets/new",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/portal/tickets/new",
+        "/login"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/App.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-4.1",
+      "phase": 1,
+      "story_title": "Customer Ticket History & Conversation Tracking",
+      "user_story": "As a customer, I want to view my submitted ticket history and browse detailed message threads for each ticket so that I can monitor progress and review past resolutions whenever needed",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Only customer can access /portal to view their personal ticket history list",
+      "description": "Only customer can access /portal to view their personal ticket history list",
+      "actor": "customer",
+      "kind": "access",
+      "target_routes": [
+        "/portal",
+        "/portal/tickets"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerPortal.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-4.2",
+      "phase": 1,
+      "story_title": "Customer Ticket History & Conversation Tracking",
+      "user_story": "As a customer, I want to view my submitted ticket history and browse detailed message threads for each ticket so that I can monitor progress and review past resolutions whenever needed",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Ticket list displays ticket ID, subject, current status badge, priority, and last updated timestamp",
+      "description": "Ticket list displays ticket ID, subject, current status badge, priority, and last updated timestamp",
+      "actor": "customer",
+      "kind": "query",
+      "target_routes": [
+        "/portal",
+        "/portal/tickets"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerPortal.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-4.3",
+      "phase": 1,
+      "story_title": "Customer Ticket History & Conversation Tracking",
+      "user_story": "As a customer, I want to view my submitted ticket history and browse detailed message threads for each ticket so that I can monitor progress and review past resolutions whenever needed",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Selecting a ticket navigates to /portal/tickets/[id] displaying chronological conversation messages",
+      "description": "Selecting a ticket navigates to /portal/tickets/[id] displaying chronological conversation messages",
+      "actor": "customer",
+      "kind": "query",
+      "target_routes": [
+        "/portal",
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-4.4",
+      "phase": 1,
+      "story_title": "Customer Ticket History & Conversation Tracking",
+      "user_story": "As a customer, I want to view my submitted ticket history and browse detailed message threads for each ticket so that I can monitor progress and review past resolutions whenever needed",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Customers cannot see internal agent private notes or tickets submitted by other customers",
+      "description": "Customers cannot see internal agent private notes or tickets submitted by other customers",
+      "actor": "customer",
+      "kind": "access",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-4.5",
+      "phase": 1,
+      "story_title": "Customer Ticket History & Conversation Tracking",
+      "user_story": "As a customer, I want to view my submitted ticket history and browse detailed message threads for each ticket so that I can monitor progress and review past resolutions whenever needed",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /portal",
+      "description": "Unauthenticated users are redirected to /login when accessing /portal",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/portal",
+        "/login"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/App.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-5.1",
+      "phase": 1,
+      "story_title": "Customer Ticket Reply & Lifecycle Preservation",
+      "user_story": "As a customer, I want to submit follow-up replies on my tickets at any time, including resolved or closed tickets so that I can provide additional information or follow up without reopening finalized tickets",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Only customer can post a reply message on /portal/tickets/[id] for their own tickets",
+      "description": "Only customer can post a reply message on /portal/tickets/[id] for their own tickets",
+      "actor": "customer",
+      "kind": "mutation",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-5.2",
+      "phase": 1,
+      "story_title": "Customer Ticket Reply & Lifecycle Preservation",
+      "user_story": "As a customer, I want to submit follow-up replies on my tickets at any time, including resolved or closed tickets so that I can provide additional information or follow up without reopening finalized tickets",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Customers can submit follow-up replies on tickets in any status, including Open, In Progress, Resolved, and Closed",
+      "description": "Customers can submit follow-up replies on tickets in any status, including Open, In Progress, Resolved, and Closed",
+      "actor": "customer",
+      "kind": "mutation",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-5.3",
+      "phase": 1,
+      "story_title": "Customer Ticket Reply & Lifecycle Preservation",
+      "user_story": "As a customer, I want to submit follow-up replies on my tickets at any time, including resolved or closed tickets so that I can provide additional information or follow up without reopening finalized tickets",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Submitting a customer reply on a Resolved or Closed ticket records the message in the conversation thread but does NOT change or reopen the ticket status (status remains Resolved or Closed)",
+      "description": "Submitting a customer reply on a Resolved or Closed ticket records the message in the conversation thread but does NOT change or reopen the ticket status (status remains Resolved or Closed)",
+      "actor": "customer",
+      "kind": "mutation",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-5.4",
+      "phase": 1,
+      "story_title": "Customer Ticket Reply & Lifecycle Preservation",
+      "user_story": "As a customer, I want to submit follow-up replies on my tickets at any time, including resolved or closed tickets so that I can provide additional information or follow up without reopening finalized tickets",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Submitting an empty reply message is prevented with an inline validation prompt",
+      "description": "Submitting an empty reply message is prevented with an inline validation prompt",
+      "actor": "customer",
+      "kind": "validation",
+      "target_routes": [
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/CustomerTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-5.5",
+      "phase": 1,
+      "story_title": "Customer Ticket Reply & Lifecycle Preservation",
+      "user_story": "As a customer, I want to submit follow-up replies on my tickets at any time, including resolved or closed tickets so that I can provide additional information or follow up without reopening finalized tickets",
+      "key_feature": "Customer Support Portal",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /portal/tickets/[id]",
+      "description": "Unauthenticated users are redirected to /login when accessing /portal/tickets/[id]",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/portal/tickets/:id",
+        "/login"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/App.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-6.1",
+      "phase": 1,
+      "story_title": "Agent Unified Queue & Ticket Assignment",
+      "user_story": "As an agent, I want to view an incoming ticket queue with filtering, sorting, and self-assignment capabilities so that I can quickly identify high-priority issues and take ownership of tickets",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Only agent and admin can access /agent/tickets to view the unified ticket queue",
+      "description": "Only agent and admin can access /agent/tickets to view the unified ticket queue",
+      "actor": "agent",
+      "kind": "access",
+      "target_routes": [
+        "/agent/tickets"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-6.2",
+      "phase": 1,
+      "story_title": "Agent Unified Queue & Ticket Assignment",
+      "user_story": "As an agent, I want to view an incoming ticket queue with filtering, sorting, and self-assignment capabilities so that I can quickly identify high-priority issues and take ownership of tickets",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Agents can filter queue tickets by status (Open, In Progress, Resolved, Closed), priority, and category",
+      "description": "Agents can filter queue tickets by status (Open, In Progress, Resolved, Closed), priority, and category",
+      "actor": "agent",
+      "kind": "query",
+      "target_routes": [
+        "/agent/tickets"
+      ],
+      "target_resources": [
+        "tickets",
+        "categories"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-6.3",
+      "phase": 1,
+      "story_title": "Agent Unified Queue & Ticket Assignment",
+      "user_story": "As an agent, I want to view an incoming ticket queue with filtering, sorting, and self-assignment capabilities so that I can quickly identify high-priority issues and take ownership of tickets",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Agents can sort tickets by creation date, last activity, and priority level",
+      "description": "Agents can sort tickets by creation date, last activity, and priority level",
+      "actor": "agent",
+      "kind": "query",
+      "target_routes": [
+        "/agent/tickets"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketQueue.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-6.4",
+      "phase": 1,
+      "story_title": "Agent Unified Queue & Ticket Assignment",
+      "user_story": "As an agent, I want to view an incoming ticket queue with filtering, sorting, and self-assignment capabilities so that I can quickly identify high-priority issues and take ownership of tickets",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Agents can assign a ticket to themselves or reassign it to another agent from /agent/tickets/[id]",
+      "description": "Agents can assign a ticket to themselves or reassign it to another agent from /agent/tickets/[id]",
+      "actor": "agent",
+      "kind": "mutation",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "agents"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-6.5",
+      "phase": 1,
+      "story_title": "Agent Unified Queue & Ticket Assignment",
+      "user_story": "As an agent, I want to view an incoming ticket queue with filtering, sorting, and self-assignment capabilities so that I can quickly identify high-priority issues and take ownership of tickets",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /agent/tickets",
+      "description": "Unauthenticated users are redirected to /login when accessing /agent/tickets",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/agent/tickets",
+        "/login"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/App.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-7.1",
+      "phase": 1,
+      "story_title": "Agent Ticket Lifecycle State Transitions",
+      "user_story": "As an agent, I want to transition tickets through Open, In Progress, Resolved, and Closed states so that the team and customer have accurate transparency on support workflow progress",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Only agent and admin can update ticket status from /agent/tickets/[id]",
+      "description": "Only agent and admin can update ticket status from /agent/tickets/[id]",
+      "actor": "agent",
+      "kind": "mutation",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-7.2",
+      "phase": 1,
+      "story_title": "Agent Ticket Lifecycle State Transitions",
+      "user_story": "As an agent, I want to transition tickets through Open, In Progress, Resolved, and Closed states so that the team and customer have accurate transparency on support workflow progress",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Agents can transition status across valid states: Open -> In Progress -> Resolved -> Closed",
+      "description": "Agents can transition status across valid states: Open -> In Progress -> Resolved -> Closed",
+      "actor": "agent",
+      "kind": "mutation",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-7.3",
+      "phase": 1,
+      "story_title": "Agent Ticket Lifecycle State Transitions",
+      "user_story": "As an agent, I want to transition tickets through Open, In Progress, Resolved, and Closed states so that the team and customer have accurate transparency on support workflow progress",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Resolving a ticket prompts for an optional resolution summary and records the resolving agent ID and timestamp",
+      "description": "Resolving a ticket prompts for an optional resolution summary and records the resolving agent ID and timestamp",
+      "actor": "agent",
+      "kind": "mutation",
+      "target_routes": [
+        "/agent/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-7.4",
+      "phase": 1,
+      "story_title": "Agent Ticket Lifecycle State Transitions",
+      "user_story": "As an agent, I want to transition tickets through Open, In Progress, Resolved, and Closed states so that the team and customer have accurate transparency on support workflow progress",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Closing a ticket transitions its state to Closed while customer follow-up replies remain in reply-only mode without reopening status",
+      "description": "Closing a ticket transitions its state to Closed while customer follow-up replies remain in reply-only mode without reopening status",
+      "actor": "agent",
+      "kind": "mutation",
+      "target_routes": [
+        "/agent/tickets/:id",
+        "/portal/tickets/:id"
+      ],
+      "target_resources": [
+        "tickets",
+        "ticket-replies"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AgentTicketDetail.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-7.5",
+      "phase": 1,
+      "story_title": "Agent Ticket Lifecycle State Transitions",
+      "user_story": "As an agent, I want to transition tickets through Open, In Progress, Resolved, and Closed states so that the team and customer have accurate transparency on support workflow progress",
+      "key_feature": "Agent Workspace & Triage Queue",
+      "criterion": "Unauthenticated users are redirected to /login when accessing /agent/tickets/[id]",
+      "description": "Unauthenticated users are redirected to /login when accessing /agent/tickets/[id]",
+      "actor": "guest",
+      "kind": "redirect",
+      "target_routes": [
+        "/agent/tickets/:id",
+        "/login"
+      ],
+      "target_resources": [
+        "tickets"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/App.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    },
+    {
+      "id": "AC-8.1",
+      "phase": 1,
+      "story_title": "System Health Check Endpoint & Single-DB Monitoring",
+      "user_story": "As an admin, I want to query /api/health and review single-PostgreSQL database and queue operational status so that I can verify system availability and queue processing readiness without external dependencies like Redis",
+      "key_feature": "Lean Single-Database Architecture & Health Monitoring",
+      "criterion": "Guest users can invoke GET /api/health without an account to verify service liveness",
+      "description": "Guest users can invoke GET /api/health without an account to verify service liveness",
+      "actor": "guest",
+      "kind": "health",
+      "target_routes": [
+        "/api/health"
+      ],
+      "target_resources": [
+        "database-jobs",
+        "failed-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/src/controllers/HealthController.ts",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-8.2",
+      "phase": 1,
+      "story_title": "System Health Check Endpoint & Single-DB Monitoring",
+      "user_story": "As an admin, I want to query /api/health and review single-PostgreSQL database and queue operational status so that I can verify system availability and queue processing readiness without external dependencies like Redis",
+      "key_feature": "Lean Single-Database Architecture & Health Monitoring",
+      "criterion": "GET /api/health returns HTTP 200 with JSON payload containing database connection status, schema migration status, and Laravel database queue health on PostgreSQL",
+      "description": "GET /api/health returns HTTP 200 with JSON payload containing database connection status, schema migration status, and Laravel database queue health on PostgreSQL",
+      "actor": "guest",
+      "kind": "health",
+      "target_routes": [
+        "/api/health"
+      ],
+      "target_resources": [
+        "database-jobs",
+        "failed-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/src/controllers/HealthController.ts",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-8.3",
+      "phase": 1,
+      "story_title": "System Health Check Endpoint & Single-DB Monitoring",
+      "user_story": "As an admin, I want to query /api/health and review single-PostgreSQL database and queue operational status so that I can verify system availability and queue processing readiness without external dependencies like Redis",
+      "key_feature": "Lean Single-Database Architecture & Health Monitoring",
+      "criterion": "Queue health payload includes pending and failed job depth metrics by querying the PostgreSQL jobs and failed_jobs tables",
+      "description": "Queue health payload includes pending and failed job depth metrics by querying the PostgreSQL jobs and failed_jobs tables",
+      "actor": "guest",
+      "kind": "health",
+      "target_routes": [
+        "/api/health"
+      ],
+      "target_resources": [
+        "database-jobs",
+        "failed-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/src/controllers/HealthController.ts",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-8.4",
+      "phase": 1,
+      "story_title": "System Health Check Endpoint & Single-DB Monitoring",
+      "user_story": "As an admin, I want to query /api/health and review single-PostgreSQL database and queue operational status so that I can verify system availability and queue processing readiness without external dependencies like Redis",
+      "key_feature": "Lean Single-Database Architecture & Health Monitoring",
+      "criterion": "If the PostgreSQL database connection fails, /api/health returns HTTP 503 Service Unavailable with descriptive diagnostic details",
+      "description": "If the PostgreSQL database connection fails, /api/health returns HTTP 503 Service Unavailable with descriptive diagnostic details",
+      "actor": "guest",
+      "kind": "health",
+      "target_routes": [
+        "/api/health"
+      ],
+      "target_resources": [
+        "database-jobs",
+        "failed-jobs"
+      ],
+      "verification": {
+        "layer": "backend",
+        "target": "server/src/__tests__/phase1-acceptance.spec.ts",
+        "test_file": "server/src/__tests__/phase1-acceptance.spec.ts"
+      },
+      "status": "tested",
+      "test_file": "server/src/__tests__/phase1-acceptance.spec.ts",
+      "test_files": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tests": [
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "evidence": [
+        "server/src/controllers/HealthController.ts",
+        "server/src/__tests__/phase1-acceptance.spec.ts",
+        "server/test/phase1-acceptance.spec.ts",
+        "server/src/phase1-acceptance.spec.ts",
+        "server/test/app.e2e-spec.ts"
+      ],
+      "tested": false,
+      "layer": "backend"
+    },
+    {
+      "id": "AC-8.5",
+      "phase": 1,
+      "story_title": "System Health Check Endpoint & Single-DB Monitoring",
+      "user_story": "As an admin, I want to query /api/health and review single-PostgreSQL database and queue operational status so that I can verify system availability and queue processing readiness without external dependencies like Redis",
+      "key_feature": "Lean Single-Database Architecture & Health Monitoring",
+      "criterion": "Only admin can view detailed database metrics and connection pool stats on /admin/system-health",
+      "description": "Only admin can view detailed database metrics and connection pool stats on /admin/system-health",
+      "actor": "admin",
+      "kind": "access",
+      "target_routes": [
+        "/admin/system-health"
+      ],
+      "target_resources": [
+        "database-jobs",
+        "failed-jobs"
+      ],
+      "verification": {
+        "layer": "frontend",
+        "target": "client/src/__tests__/phase1-acceptance.test.tsx",
+        "test_file": "client/src/__tests__/phase1-acceptance.test.tsx"
+      },
+      "status": "tested",
+      "test_file": "client/src/__tests__/phase1-acceptance.test.tsx",
+      "test_files": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tests": [
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "evidence": [
+        "client/src/pages/AdminSystemHealth.tsx",
+        "client/src/__tests__/phase1-acceptance.test.tsx"
+      ],
+      "tested": false,
+      "layer": "frontend"
+    }
+  ],
+  "compliance": {
+    "implemented": 0,
+    "partial": 44,
+    "missing": 0,
+    "planned": 0,
+    "by_layer": {
+      "backend": {
+        "total": 8,
+        "tested": 0,
+        "implemented": 0,
+        "untested": 8
+      },
+      "frontend": {
+        "total": 36,
+        "tested": 0,
+        "implemented": 0,
+        "untested": 36
+      },
+      "e2e": {
+        "total": 0,
+        "tested": 0,
+        "implemented": 0,
+        "untested": 0
+      }
+    },
+    "total": 44,
+    "score": 50.0,
+    "gates": [
+      {
+        "name": "backend",
+        "status": "passed",
+        "artifact": ".codalio/backend-gate.json",
+        "failures": []
+      },
+      {
+        "name": "frontend",
+        "status": "passed",
+        "artifact": ".codalio/frontend-gate.json",
+        "failures": []
+      },
+      {
+        "name": "runtime",
+        "status": "passed",
+        "artifact": ".codalio/runtime-smoke.json",
+        "failures": []
+      }
+    ],
+    "phase": 1,
+    "earlier_phases": []
+  },
+  "earlier_phases": [],
+  "updated_at": "2026-12-14T19:10:56.081411+00:00"
+}

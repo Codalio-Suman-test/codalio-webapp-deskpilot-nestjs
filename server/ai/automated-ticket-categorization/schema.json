@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "required": [
+    "suggested_category_id",
+    "confidence",
+    "reasoning"
+  ],
+  "properties": {
+    "reasoning": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "A concise, objective rationale (maximum 280 characters) explaining why this category was selected based on the ticket content."
+    },
+    "confidence": {
+      "type": "number",
+      "maximum": 1,
+      "minimum": 0,
+      "description": "A calibrated decimal score between 0.00 and 1.00 indicating classification certainty."
+    },
+    "suggested_category_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The exact ID of the best matching category from the provided active category list, or null if no category fits with sufficient certainty."
+    }
+  },
+  "additionalProperties": false
+}

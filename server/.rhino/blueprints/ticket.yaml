@@ -1,0 +1,94 @@
+model: Ticket
+slug: tickets
+table: tickets
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: true
+columns:
+  user_id:
+    type: integer
+    nullable: true
+  agent_id:
+    type: integer
+    nullable: true
+  category_id:
+    type: integer
+    nullable: true
+  subject:
+    type: string
+    nullable: false
+  description:
+    type: text
+    nullable: false
+  priority:
+    type: enum
+    values: [low, medium, high, urgent]
+    nullable: false
+    default: medium
+  status:
+    type: enum
+    values: [open, in_progress, resolved, closed]
+    nullable: false
+    default: open
+  ai_draft_status:
+    type: enum
+    values: [pending, ready, failed]
+    nullable: false
+    default: pending
+  ai_draft_content:
+    type: text
+    nullable: true
+  ai_draft_error:
+    type: text
+    nullable: true
+  ai_suggested_category:
+    type: string
+    nullable: true
+  ai_confidence:
+    type: float
+    nullable: true
+  ai_category_reasoning:
+    type: text
+    nullable: true
+  ai_draft_reasoning:
+    type: text
+    nullable: true
+  resolved_at:
+    type: datetime
+    nullable: true
+  closed_at:
+    type: datetime
+    nullable: true
+relationships:
+  organization:
+    type: belongsTo
+    model: Organization
+  user:
+    type: belongsTo
+    model: User
+  agent:
+    type: belongsTo
+    model: Agent
+  category:
+    type: belongsTo
+    model: Category
+  ticket_replies:
+    type: hasMany
+    model: TicketReply
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: [user_id, agent_id, category_id, subject, description, priority, status, ai_draft_status, ai_draft_content, ai_draft_error, ai_suggested_category, ai_confidence, ai_category_reasoning, ai_draft_reasoning, resolved_at, closed_at]
+    update_fields: [user_id, agent_id, category_id, subject, description, priority, status, ai_draft_status, ai_draft_content, ai_draft_error, ai_suggested_category, ai_confidence, ai_category_reasoning, ai_draft_reasoning, resolved_at, closed_at]
+  agent:
+    actions: [index, show, store, update]
+    show_fields: "*"
+    create_fields: [user_id, agent_id, category_id, subject, description, priority, status]
+    update_fields: [agent_id, category_id, subject, description, priority, status, ai_draft_status, ai_draft_content, ai_draft_error, ai_suggested_category, ai_confidence, ai_category_reasoning, ai_draft_reasoning, resolved_at, closed_at]
+  customer:
+    actions: [index, show, store]
+    show_fields: "*"
+    create_fields: [user_id, subject, description, priority, category_id]
+    update_fields: []

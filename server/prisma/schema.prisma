@@ -1,0 +1,260 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                Int      @id @default(autoincrement())
+  name              String   @default("")
+  email             String   @unique
+  password          String
+  approved          Boolean  @default(true)
+  profile_completed Boolean  @default(true)
+  permissions       Json     @default("[]")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  userRoles      UserRole[]
+  agents         Agent[]
+  tickets        Ticket[]
+  ticket_replies TicketReply[]
+  invitations    OrganizationInvitation[] @relation("InvitedBy")
+
+  @@map("users")
+}
+
+model Organization {
+  id        Int      @id @default(autoincrement())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userRoles          UserRole[]
+  orgRolePermissions OrgRolePermission[]
+  invitations        OrganizationInvitation[]
+  categories         Category[]
+  agents             Agent[]
+  tickets            Ticket[]
+  failed_jobs        FailedJob[]
+  database_jobs      DatabaseJob[]
+
+  @@map("organizations")
+}
+
+model Role {
+  id        Int      @id @default(autoincrement())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userRoles          UserRole[]
+  orgRolePermissions OrgRolePermission[]
+  invitations        OrganizationInvitation[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id                 Int      @id @default(autoincrement())
+  userId             Int      @map("user_id")
+  organizationId     Int?     @map("organization_id")
+  roleId             Int      @map("role_id")
+  routeGroup         String?  @map("route_group")
+  permissions        Json     @default("[]")
+  grantedPermissions Json     @default("[]") @map("granted_permissions")
+  deniedPermissions  Json     @default("[]") @map("denied_permissions")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  role         Role          @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId, roleId])
+  @@map("user_roles")
+}
+
+model OrgRolePermission {
+  id             Int      @id @default(autoincrement())
+  organizationId Int      @map("organization_id")
+  roleId         Int      @map("role_id")
+  permissions    Json     @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  role         Role         @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, roleId])
+  @@map("org_role_permissions")
+}
+
+model OrganizationInvitation {
+  id             Int       @id @default(autoincrement())
+  organizationId Int?      @map("organization_id")
+  email          String
+  roleId         Int       @map("role_id")
+  routeGroup     String?   @map("route_group")
+  token          String    @unique
+  status         String    @default("pending")
+  invitedById    Int       @map("invited_by_id")
+  expiresAt      DateTime  @map("expires_at")
+  acceptedAt     DateTime? @map("accepted_at")
+  createdAt      DateTime  @default(now())
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  role         Role          @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  invitedBy    User          @relation("InvitedBy", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@map("organization_invitations")
+}
+
+model AuditLog {
+  id             Int      @id @default(autoincrement())
+  auditableType  String   @map("auditable_type")
+  auditableId    Int      @map("auditable_id")
+  action         String
+  oldValues      Json?    @map("old_values")
+  newValues      Json?    @map("new_values")
+  userId         Int?     @map("user_id")
+  organizationId Int?     @map("organization_id")
+  ipAddress      String?  @map("ip_address")
+  userAgent      String?  @map("user_agent")
+  createdAt      DateTime @default(now())
+
+  @@map("audit_logs")
+}
+
+model RevokedToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("revoked_tokens")
+}
+
+model PasswordResetToken {
+  email     String   @id
+  token     String
+  createdAt DateTime @default(now())
+
+  @@map("password_reset_tokens")
+}
+
+model Agent {
+  id             Int      @id @default(autoincrement())
+  organizationId Int      @map("organization_id")
+  user_id        Int?
+  name           String
+  is_active      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User?        @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  tickets      Ticket[]
+
+  @@map("agents")
+}
+
+model Category {
+  id             Int      @id @default(autoincrement())
+  organizationId Int      @map("organization_id")
+  name           String
+  slug           String
+  description    String?
+  is_active      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tickets      Ticket[]
+
+  @@map("categories")
+}
+
+model DatabaseJob {
+  id               Int      @id @default(autoincrement())
+  organizationId   Int      @map("organization_id")
+  queue            String   @default("default")
+  payload          String
+  attempts         Int      @default(0)
+  reserved_at      Int?
+  available_at     Int?
+  created_at_epoch Int?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("jobs")
+}
+
+model FailedJob {
+  id             Int       @id @default(autoincrement())
+  organizationId Int       @map("organization_id")
+  uuid           String
+  connection     String    @default("database")
+  queue          String    @default("default")
+  payload        String
+  exception      String
+  failed_at      DateTime? @default(now())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@map("failed_jobs")
+}
+
+model Ticket {
+  id                    Int       @id @default(autoincrement())
+  organizationId        Int       @map("organization_id")
+  user_id               Int?
+  agent_id              Int?
+  category_id           Int?
+  subject               String
+  description           String
+  priority              String    @default("medium")
+  status                String    @default("open")
+  ai_draft_status       String    @default("pending")
+  ai_draft_content      String?
+  ai_draft_error        String?
+  ai_suggested_category String?
+  ai_confidence         Float?
+  ai_category_reasoning String?
+  ai_draft_reasoning    String?
+  resolved_at           DateTime?
+  closed_at             DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?         @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  agent          Agent?        @relation(fields: [agent_id], references: [id], onDelete: SetNull)
+  category       Category?     @relation(fields: [category_id], references: [id], onDelete: SetNull)
+  ticket_replies TicketReply[]
+
+  @@map("tickets")
+}
+
+model TicketReply {
+  id               Int      @id @default(autoincrement())
+  ticket_id        Int
+  user_id          Int?
+  content          String
+  is_internal_note Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  ticket Ticket @relation(fields: [ticket_id], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@map("ticket_replies")
+}

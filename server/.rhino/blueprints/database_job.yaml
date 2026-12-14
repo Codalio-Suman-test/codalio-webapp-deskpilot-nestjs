@@ -1,0 +1,48 @@
+model: DatabaseJob
+slug: database-jobs
+table: jobs
+options:
+  belongs_to_organization: true
+  soft_deletes: false
+  audit_trail: false
+columns:
+  queue:
+    type: string
+    nullable: false
+    default: default
+  payload:
+    type: text
+    nullable: false
+  attempts:
+    type: integer
+    nullable: false
+    default: 0
+  reserved_at:
+    type: integer
+    nullable: true
+  available_at:
+    type: integer
+    nullable: true
+  created_at_epoch:
+    type: integer
+    nullable: true
+relationships:
+  organization:
+    type: belongsTo
+    model: Organization
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: [queue, payload, attempts, reserved_at, available_at, created_at_epoch]
+    update_fields: [queue, payload, attempts, reserved_at, available_at, created_at_epoch]
+  agent:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []
+  customer:
+    actions: []
+    show_fields: []
+    create_fields: []
+    update_fields: []
