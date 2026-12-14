@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "backend_stack": "rhino-nestjs",
+  "client_stack": "rhino-react",
+  "rhino_runtime": "v4",
+  "initialization_id": "ca46b7841351f70de5e93d656b69b4a86471492df90a5ae38d4e187cb51fa58a"
+}

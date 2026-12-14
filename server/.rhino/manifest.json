@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-14T15:53:11.196Z",
+  "files": {
+    "agent.yaml": {
+      "content_hash": "9defc0e6b5fe903b78aee2b426f1325be1a169cf281f9963787004e2d3ce5bd9",
+      "generated_files": [
+        "/workspace/projects/657/2222/workspace/server/src/resources/AgentResource.ts",
+        "/workspace/projects/657/2222/workspace/server/src/policies/AgentPolicy.ts",
+        "/workspace/projects/657/2222/workspace/server/test/generated/Agent.spec.ts",
+        "/workspace/projects/657/2222/workspace/server/src/seeders/AgentSeeder.ts"
+      ],
+      "generated_at": "2026-12-14T15:45:34.608Z"
+    },
+    "category.yaml": {
+      "content_hash": "680a9c8aa255265dce987a988ef4f33b0bd0385a698f83816cddd426652905cb",
+      "generated_files": [
+        "/workspace/projects/657/2222/workspace/server/src/resources/CategoryResource.ts",
+        "/workspace/projects/657/2222/workspace/server/src/policies/CategoryPolicy.ts",
+        "/workspace/projects/657/2222/workspace/server/test/generated/Category.spec.ts",
+        "/workspace/projects/657/2222/workspace/server/src/seeders/CategorySeeder.ts"
+      ],
+      "generated_at": "2026-12-14T15:45:34.610Z"
+    },
+    "database_job.yaml": {
+      "content_hash": "5f3d1eec37fb7add43cc40346e84979727ceab68c2191ba9398f8a3104a9a20f",
+      "generated_files": [
+        "/workspace/projects/657/2222/workspace/server/src/resources/DatabaseJobResource.ts",
+        "/workspace/projects/657/2222/workspace/server/src/policies/DatabaseJobPolicy.ts",
+        "/workspace/projects/657/2222/workspace/server/test/generated/DatabaseJob.spec.ts",
+        "/workspace/projects/657/2222/workspace/server/src/seeders/DatabaseJobSeeder.ts"
+      ],
+      "generated_at": "2026-12-14T15:45:34.611Z"
+    },
+    "failed_job.yaml": {
+      "content_hash": "62c3b7e788da1700a223b69fe290c04d77b2d42bffa37eb1bff6e2eddfd7aaf6",
+      "generated_files": [
+        "/workspace/projects/657/2222/workspace/server/src/resources/FailedJobResource.ts",
+        "/workspace/projects/657/2222/workspace/server/src/policies/FailedJobPolicy.ts",
+        "/workspace/projects/657/2222/workspace/server/test/generated/FailedJob.spec.ts",
+        "/workspace/projects/657/2222/workspace/server/src/seeders/FailedJobSeeder.ts"
+      ],
+      "generated_at": "2026-12-14T15:45:34.613Z"
+    },
+    "ticket.yaml": {
+      "content_hash": "e5731371f337784263cedd15f2ee15b6912cc388d0968e44ec982cc0f1cdabaf",
+      "generated_files": [
+        "/workspace/projects/657/2222/workspace/server/src/resources/TicketResource.ts",
+        "/workspace/projects/657/2222/workspace/server/src/policies/TicketPolicy.ts",
+        "/workspace/projects/657/2222/workspace/server/test/generated/Ticket.spec.ts",
+        "/workspace/projects/657/2222/workspace/server/src/seeders/TicketSeeder.ts"
+      ],
+      "generated_at": "2026-12-14T15:53:11.195Z"
+    },
+    "ticket_reply.yaml": {
+      "content_hash": "3d6ee42c9d0ed2c18dc640cdc9124a18da78d6cf7bf24c181589229cbd07d455",
+      "generated_files": [
+        "/workspace/projects/657/2222/workspace/server/src/resources/TicketReplyResource.ts",
+        "/workspace/projects/657/2222/workspace/server/src/policies/TicketReplyPolicy.ts",
+        "/workspace/projects/657/2222/workspace/server/test/generated/TicketReply.spec.ts",
+        "/workspace/projects/657/2222/workspace/server/src/seeders/TicketReplySeeder.ts"
+      ],
+      "generated_at": "2026-12-14T15:53:11.196Z"
+    }
+  }
+}

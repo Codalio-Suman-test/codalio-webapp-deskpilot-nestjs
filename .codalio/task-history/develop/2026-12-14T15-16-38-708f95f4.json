@@ -1,0 +1,22 @@
+[
+  {
+    "title": "1. Expand backend unit and e2e tests with 1-to-1 verbatim criterion coverage",
+    "notes": "Ensure server/src/phase1-acceptance.spec.ts and server/test/app.e2e-spec.ts have dedicated 1-to-1 it('AC-X.Y: <exact verbatim criterion text>') tests for every backend criterion and all Phase 1 criteria.",
+    "status": "done"
+  },
+  {
+    "title": "2. Expand client acceptance test suite with 1-to-1 verbatim criterion coverage",
+    "notes": "Ensure client/src/__tests__/phase1-acceptance.test.tsx has 36 dedicated 1-to-1 it('AC-X.Y: <exact verbatim criterion text>') tests for all 36 frontend UI criteria and update client/package.json test script.",
+    "status": "done"
+  },
+  {
+    "title": "3. Update .codalio/acceptance-criteria.json with layer-aligned test evidence",
+    "notes": "Set accurate layer ('backend' for 8 backend criteria, 'frontend' for 36 UI criteria), layer-exclusive evidence, and explicit test_file/test_files/tests/verification fields in .codalio/acceptance-criteria.json.",
+    "status": "done"
+  },
+  {
+    "title": "4. Run full verification of server and client builds, seeds, and test suites",
+    "notes": "Run server build, seed, unit tests, e2e tests, export-types, client tests, and client build to verify everything passes cleanly.",
+    "status": "done"
+  }
+]

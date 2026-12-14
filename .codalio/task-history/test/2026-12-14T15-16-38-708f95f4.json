@@ -1,0 +1,22 @@
+[
+  {
+    "title": "1. Verify and expand server unit and Supertest E2E test suites",
+    "notes": "8 unit test suites (49 tests) and 2 e2e test suites (57 tests) pass in server/.",
+    "status": "done"
+  },
+  {
+    "title": "2. Build and run comprehensive client test suite for Phase 1 acceptance criteria",
+    "notes": "20 client acceptance tests in client/src/__tests__/phase1-acceptance.test.tsx and client build pass.",
+    "status": "done"
+  },
+  {
+    "title": "3. Perform live runtime verification on canonical preview service",
+    "notes": "Verified all 2 public routes and all 12 authenticated handoff routes, logins, org selection, and CRUD actions on live preview with 0 uncaught errors.",
+    "status": "done"
+  },
+  {
+    "title": "4. Update .codalio/acceptance-criteria.json for all Phase 1 acceptance criteria",
+    "notes": "All 44 Phase 1 acceptance criteria updated to status 'tested' with verified evidence files in .codalio/acceptance-criteria.json.",
+    "status": "done"
+  }
+]

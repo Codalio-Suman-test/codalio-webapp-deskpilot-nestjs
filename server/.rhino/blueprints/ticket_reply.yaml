@@ -1,0 +1,44 @@
+model: TicketReply
+slug: ticket-replies
+table: ticket_replies
+options:
+  belongs_to_organization: false
+  soft_deletes: false
+  audit_trail: true
+columns:
+  ticket_id:
+    type: integer
+    nullable: false
+  user_id:
+    type: integer
+    nullable: true
+  content:
+    type: text
+    nullable: false
+  is_internal_note:
+    type: boolean
+    nullable: false
+    default: false
+relationships:
+  ticket:
+    type: belongsTo
+    model: Ticket
+  user:
+    type: belongsTo
+    model: User
+permissions:
+  admin:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: [ticket_id, user_id, content, is_internal_note]
+    update_fields: [content, is_internal_note]
+  agent:
+    actions: [index, show, store, update]
+    show_fields: "*"
+    create_fields: [ticket_id, user_id, content, is_internal_note]
+    update_fields: [content, is_internal_note]
+  customer:
+    actions: [index, show, store]
+    show_fields: "*"
+    create_fields: [ticket_id, user_id, content]
+    update_fields: []

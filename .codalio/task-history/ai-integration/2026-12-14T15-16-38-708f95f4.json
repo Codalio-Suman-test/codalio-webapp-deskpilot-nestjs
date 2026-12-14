@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Validate scope and capability coverage against specs + PRD",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Inspect existing app structure, routes, models, AI deps",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Remove provider API key literal from server/test/ai.e2e-spec.ts",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Write prompt.md and schema.json files per spec",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Implement shared LLM provider boundary from env config",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Implement capability services + tenant-scoped endpoints",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Validate structured output against schema + guardrails",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Add focused tests without live LLM calls",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Run tests and review against source contracts",
+    "notes": "",
+    "status": "done"
+  }
+]

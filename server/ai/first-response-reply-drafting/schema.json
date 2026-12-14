@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "required": [
+    "draft_reply",
+    "draft_reasoning"
+  ],
+  "properties": {
+    "draft_reply": {
+      "type": "string",
+      "description": "Polite, empathetic, and actionable first-response draft formatted in clean Markdown, addressed directly to the customer."
+    },
+    "draft_reasoning": {
+      "type": "string",
+      "description": "Brief explanation for the reviewing support agent summarizing the draft strategy, assumptions made, and suggested next steps."
+    }
+  },
+  "additionalProperties": false
+}

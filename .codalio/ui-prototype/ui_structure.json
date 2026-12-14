@@ -1,0 +1,1987 @@
+{
+  "pages": [
+    {
+      "name": "Login",
+      "route": "/login",
+      "locked": false,
+      "sections": [
+        {
+          "title": "One-Click Demo Role Presets",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "QuickDemoRolePresets",
+              "props": {
+                "presets": [
+                  {
+                    "id": "customer",
+                    "name": "Alex Rivera",
+                    "role": "Support Customer",
+                    "email": "alex.rivera@acme.io",
+                    "route": "/portal",
+                    "description": "Submit tickets, view real-time status updates, and reply on active threads."
+                  },
+                  {
+                    "id": "agent",
+                    "name": "Jordan Chen",
+                    "role": "Senior Support Agent",
+                    "email": "jordan.chen@deskpilot.io",
+                    "route": "/agent/tickets",
+                    "description": "High-density inbox triage, keyboard shortcuts, and one-click AI draft insertion."
+                  },
+                  {
+                    "id": "admin",
+                    "name": "Morgan Vance",
+                    "role": "Support Administrator",
+                    "email": "morgan.vance@deskpilot.io",
+                    "route": "/admin/analytics",
+                    "description": "Manage taxonomy categories, agent rosters, and PostgreSQL queue worker health."
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "grid": "grid grid-cols-1 md:grid-cols-3 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "users",
+              "event_handlers": [
+                "onClick",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Standard Session Authentication",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "StandardSessionLoginForm",
+              "props": {
+                "defaultEmail": "jordan.chen@deskpilot.io",
+                "allowRememberSession": true
+              },
+              "images": null,
+              "styling": {
+                "formCard": "max-w-md mx-auto w-full border border-border bg-card rounded-xl shadow-sm"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "users",
+              "event_handlers": [
+                "onChange",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Label",
+                "Button",
+                "Alert",
+                "AlertDescription"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Sign In & Demo Role Switcher",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "CustomerPortal",
+      "route": "/portal",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Portal Welcome & Quick Ticket Action",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CustomerPortalHeaderBar",
+              "props": {
+                "customerName": "Alex Rivera",
+                "organization": "Acme Corp",
+                "newTicketRoute": "/portal/tickets/new"
+              },
+              "images": null,
+              "styling": {
+                "banner": "flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-xl border border-border bg-card"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "My Support Tickets & Live Resolution Tracker",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CustomerMyTicketsOverview",
+              "props": {
+                "filterTabs": [
+                  "All Tickets",
+                  "Open & In Progress",
+                  "Resolved & Closed"
+                ],
+                "enableLivePolling": true
+              },
+              "images": null,
+              "styling": {
+                "tableCard": "rounded-xl border border-border bg-card overflow-hidden"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "Input",
+                "Badge",
+                "Button",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Customer Support Portal",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "Landing",
+      "route": "/",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Hero & One-Click Role Switcher",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": "hero",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "WorkspaceHeroBanner",
+              "props": {
+                "headline": "Zero-Distraction Support Triage & Transparent AI Copilot",
+                "rolePresets": [
+                  {
+                    "role": "customer",
+                    "label": "Launch Customer Portal (Alex)",
+                    "route": "/portal"
+                  },
+                  {
+                    "role": "agent",
+                    "label": "Open Agent Queue (Jordan)",
+                    "route": "/agent/tickets"
+                  },
+                  {
+                    "role": "admin",
+                    "label": "Admin & Queue Health (Morgan)",
+                    "route": "/admin/analytics"
+                  }
+                ],
+                "subheadline": "High-velocity customer portal, keyboard-first agent queue, and single-PostgreSQL background AI drafting in one unified workspace."
+              },
+              "images": null,
+              "styling": {
+                "ctaGroup": "flex flex-wrap items-center gap-3 mt-6",
+                "heroWrapper": "relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-lg"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Live Queue & AI Copilot Telemetry",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": "features",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "LiveTriagePulseGrid",
+              "props": {
+                "showAiStates": true,
+                "showQueueHeartbeat": true
+              },
+              "images": null,
+              "styling": {
+                "grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Progress"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Interactive Role Surface Preview",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": "content",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "InteractiveWorkflowPreview",
+              "props": {
+                "tabs": [
+                  "Customer Self-Service",
+                  "Agent AI Triage",
+                  "Admin & PostgreSQL Queue"
+                ]
+              },
+              "images": null,
+              "styling": {
+                "container": "rounded-xl border border-border bg-card p-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardContent",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "DeskPilot Command Center",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "CustomerTickets",
+      "route": "/portal/tickets",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Customer Ticket History & Filters",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CustomerTicketDirectory",
+              "props": {
+                "allowSearch": true,
+                "createRoute": "/portal/tickets/new",
+                "allowStatusFilter": true,
+                "allowPriorityFilter": true
+              },
+              "images": null,
+              "styling": {
+                "wrapper": "space-y-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Input",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Button",
+                "Badge",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "My Tickets Archive",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "CustomerNewTicket",
+      "route": "/portal/tickets/new",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Self-Service Ticket Composer & Priority Selector",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "NewTicketSubmissionForm",
+              "props": {
+                "priorities": [
+                  {
+                    "label": "Low - General question or minor issue",
+                    "value": "low"
+                  },
+                  {
+                    "label": "Medium - Standard operational issue",
+                    "value": "medium"
+                  },
+                  {
+                    "label": "High - Production feature impaired",
+                    "value": "high"
+                  },
+                  {
+                    "label": "Urgent - Critical outage or blocker",
+                    "value": "urgent"
+                  }
+                ],
+                "redirectRoute": "/portal",
+                "triggerBackgroundAiJob": true
+              },
+              "images": null,
+              "styling": {
+                "formLayout": "grid grid-cols-1 lg:grid-cols-3 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "categories",
+              "event_handlers": [
+                "onChange",
+                "onSubmit",
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Textarea",
+                "Label",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Button",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription",
+                "Badge"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Submit New Support Ticket",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "CustomerTicketDetail",
+      "route": "/portal/tickets/:id",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Ticket Breadcrumbs & Real-Time Status Header",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CustomerTicketBreadcrumbHeader",
+              "props": {
+                "parentLabel": "My Tickets",
+                "parentRoute": "/portal",
+                "allowSimulateStatusToggle": true
+              },
+              "images": null,
+              "styling": {
+                "headerBox": "p-5 rounded-xl border border-border bg-card flex flex-wrap items-center justify-between gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Separator"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Conversation Timeline & Conditional Reply Composer",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CustomerReplyThreadAndComposer",
+              "props": {
+                "finalizedStatuses": [
+                  "resolved",
+                  "closed"
+                ],
+                "finalizedBannerCopy": "This ticket has been marked as finalized. Reply thread is now read-only. If you need further assistance, please open a new ticket.",
+                "restrictReplyOnFinalized": true
+              },
+              "images": null,
+              "styling": {
+                "threadList": "space-y-4",
+                "composerBox": "mt-6 pt-6 border-t border-border"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "ticket_replies",
+              "event_handlers": [
+                "onChange",
+                "onSubmit",
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardContent",
+                "CardFooter",
+                "Textarea",
+                "Button",
+                "Avatar",
+                "AvatarFallback",
+                "Badge",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Customer Ticket Thread",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": true
+    },
+    {
+      "name": "AgentTicketQueue",
+      "route": "/agent/tickets",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Inbox Filter Tabs & HTTP Polling Toolbar",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AgentInboxFilterToolbar",
+              "props": {
+                "tabs": [
+                  {
+                    "id": "all_open",
+                    "label": "All Open"
+                  },
+                  {
+                    "id": "assigned_to_me",
+                    "label": "Assigned to Me"
+                  },
+                  {
+                    "id": "unassigned",
+                    "label": "Unassigned"
+                  },
+                  {
+                    "id": "high_urgent",
+                    "label": "High / Urgent"
+                  }
+                ],
+                "currentAgent": "Jordan Chen",
+                "showPollingHeartbeat": true
+              },
+              "images": null,
+              "styling": {
+                "toolbar": "flex flex-col md:flex-row md:items-center justify-between gap-3 bg-card p-4 rounded-xl border border-border"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onKeyDown"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "Input",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Keyboard-First High-Density Ticket Queue",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "HighDensityTriageTable",
+              "props": {
+                "allowQuickClaim": true,
+                "showAiDraftStatusCol": true,
+                "allowInlineStatusChange": true,
+                "enableKeyboardNavigation": true
+              },
+              "images": null,
+              "styling": {
+                "activeRow": "bg-primary/10 ring-1 ring-primary/40",
+                "tableWrapper": "rounded-xl border border-border bg-card overflow-hidden"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onKeyDown"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button",
+                "DropdownMenu",
+                "DropdownMenuTrigger",
+                "DropdownMenuContent",
+                "DropdownMenuItem"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Agent Inbox Queue",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AgentTicketDetail",
+      "route": "/agent/tickets/:id",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Ticket Triage Action Header & Status Controls",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AgentTriageCommandBar",
+              "props": {
+                "actions": [
+                  "Claim / Assign to Me",
+                  "Change Status",
+                  "Change Priority",
+                  "Re-run AI Triage"
+                ],
+                "shortcuts": {
+                  "claim": "Cmd+Shift+A",
+                  "sendResolve": "Cmd+Enter"
+                },
+                "breadcrumbsRoot": "/agent/tickets"
+              },
+              "images": null,
+              "styling": {
+                "bar": "flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border border-border bg-card"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Button",
+                "Badge",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Separator"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Conversation Composer & AI Copilot Drawer",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AgentSplitWorkspaceAndCopilotDrawer",
+              "props": {
+                "aiStates": [
+                  "pending",
+                  "ready",
+                  "failed"
+                ],
+                "allowDraftRetry": true,
+                "allowSendAndResolve": true,
+                "allowInsertDraftIntoReply": true,
+                "allowOneClickCategoryAccept": true
+              },
+              "images": null,
+              "styling": {
+                "splitGrid": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start",
+                "threadCol": "lg:col-span-7 space-y-6",
+                "copilotCol": "lg:col-span-5 sticky top-20 space-y-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "ticket_replies",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onSubmit",
+                "onKeyDown"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Badge",
+                "Button",
+                "Textarea",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription",
+                "Avatar",
+                "AvatarFallback",
+                "Separator"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Agent Ticket Triage & AI Copilot",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": true
+    },
+    {
+      "name": "AgentWorkspace",
+      "route": "/agent",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Agent Shift Metrics & Keyboard Shortcut Strip",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AgentShiftKpiStrip",
+              "props": {
+                "agentName": "Jordan Chen",
+                "shortcuts": [
+                  {
+                    "keys": "J / K",
+                    "action": "Navigate Queue"
+                  },
+                  {
+                    "keys": "Cmd+Shift+A",
+                    "action": "Claim Ticket"
+                  },
+                  {
+                    "keys": "Cmd+Enter",
+                    "action": "Send & Resolve"
+                  }
+                ],
+                "queueRoute": "/agent/tickets"
+              },
+              "images": null,
+              "styling": {
+                "grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardContent",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Urgent Triage Feed & AI Draft Ready Queue",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AgentPriorityTriageFeed",
+              "props": {
+                "allowQuickClaim": true,
+                "allowOneClickOpen": true,
+                "showAiReadyFilter": true
+              },
+              "images": null,
+              "styling": {
+                "panel": "grid grid-cols-1 lg:grid-cols-3 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Agent Workspace Overview",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminOverview",
+      "route": "/admin",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Admin Modules & Worker Queue Diagnostic Header",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AdminDiagnosticBanner",
+              "props": {
+                "subRoutes": [
+                  {
+                    "route": "/admin/analytics",
+                    "title": "Overview / Analytics",
+                    "description": "Ticket counts, status distribution, and agent throughput."
+                  },
+                  {
+                    "route": "/admin/categories",
+                    "title": "Categories & Taxonomy",
+                    "description": "Manage 10 classification categories and AI routing hints."
+                  },
+                  {
+                    "route": "/admin/users",
+                    "title": "User Management",
+                    "description": "Provision Customer, Agent, and Admin roles across organizations."
+                  },
+                  {
+                    "route": "/admin/system-health",
+                    "title": "System Health",
+                    "description": "Single-PostgreSQL health, jobs queue inspector, and AI mode toggle."
+                  }
+                ],
+                "workerStatus": "Worker: Active | Queue: 2 pending | 1 failed"
+              },
+              "images": null,
+              "styling": {
+                "grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Queue Execution Snapshot & Active Agent Load",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AdminLiveOperationsSnapshot",
+              "props": {
+                "showRecentJobs": true,
+                "showFailedJobAlert": true,
+                "allowRetryFailedJob": true
+              },
+              "images": null,
+              "styling": {
+                "panel": "grid grid-cols-1 lg:grid-cols-2 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "jobs",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Admin Command Console",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminAnalytics",
+      "route": "/admin/analytics",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Operational KPI Summary & Timeframe Filter",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AnalyticsKpiSummaryCards",
+              "props": {
+                "metrics": [
+                  "Total Ticket Volume",
+                  "Open / In Progress",
+                  "AI Draft Acceptance Rate",
+                  "Mean Time to Resolution"
+                ],
+                "timeRanges": [
+                  "Last 24 Hours",
+                  "Last 7 Days",
+                  "Last 30 Days"
+                ]
+              },
+              "images": null,
+              "styling": {
+                "kpiGrid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Progress"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Status Distribution, Category Volume & Agent Workload Breakdown",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "TicketVolumeAndAgentWorkloadCharts",
+              "props": {
+                "groupBy": [
+                  "status",
+                  "priority",
+                  "category",
+                  "agent"
+                ]
+              },
+              "images": null,
+              "styling": {
+                "chartGrid": "grid grid-cols-1 lg:grid-cols-2 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Badge",
+                "Progress",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Operational Analytics & Volume Trends",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminCategories",
+      "route": "/admin/categories",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Classification Taxonomy Roster & Add/Edit Modal",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "TaxonomyCategoryManager",
+              "props": {
+                "allowAddCategory": true,
+                "allowEditCategory": true,
+                "allowToggleActive": true,
+                "showAiRoutingKeywords": true,
+                "showTicketCountPerCategory": true
+              },
+              "images": null,
+              "styling": {
+                "tableCard": "rounded-xl border border-border bg-card"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "categories",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Button",
+                "Input",
+                "Textarea",
+                "Label",
+                "Badge",
+                "Dialog",
+                "DialogTrigger",
+                "DialogContent",
+                "DialogHeader",
+                "DialogTitle",
+                "DialogDescription",
+                "DialogFooter",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Switch"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Categories & Taxonomy Management",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminUsers",
+      "route": "/admin/users",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Agent & Customer Roster with Role Provisioning",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "UserAndAgentRosterTable",
+              "props": {
+                "tabs": [
+                  "All Users & Agents",
+                  "Support Agents (4)",
+                  "Customers",
+                  "Roles & Organizations"
+                ],
+                "allowRoleChange": true,
+                "allowProvisionUser": true
+              },
+              "images": null,
+              "styling": {
+                "rosterCard": "rounded-xl border border-border bg-card"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "agents",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "Input",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Button",
+                "Badge",
+                "Avatar",
+                "AvatarFallback",
+                "Dialog",
+                "DialogTrigger",
+                "DialogContent",
+                "DialogHeader",
+                "DialogTitle",
+                "DialogFooter",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "User & Agent Roster Management",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminSystemHealth",
+      "route": "/admin/system-health",
+      "locked": false,
+      "sections": [
+        {
+          "title": "PostgreSQL Connection, Queue Worker Heartbeat & AI Provider Toggle",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "SinglePostgresAndWorkerHealthPanel",
+              "props": {
+                "defaultAiMode": "Deterministic Mock AI Fallback (Zero-Key Ready)",
+                "workerCommand": "php artisan queue:work --tries=3",
+                "databaseEngine": "PostgreSQL 16 (Single-DB Relational + Queue)",
+                "allowToggleAiMode": true
+              },
+              "images": null,
+              "styling": {
+                "healthGrid": "grid grid-cols-1 md:grid-cols-3 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "jobs",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Badge",
+                "Button",
+                "Switch",
+                "Label",
+                "Progress",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PostgreSQL jobs & failed_jobs Queue Table Inspector",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "DatabaseQueueJobsInspector",
+              "props": {
+                "allowFlushFailed": true,
+                "allowProcessNextJob": true,
+                "allowRetryFailedJobs": true
+              },
+              "images": null,
+              "styling": {
+                "inspectorCard": "rounded-xl border border-border bg-card font-mono text-xs"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "failed_jobs",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "System Health & PostgreSQL Queue Diagnostics",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ApiHealthMonitor",
+      "route": "/api/health",
+      "locked": false,
+      "sections": [
+        {
+          "title": "/api/health Live JSON Payload & Latency Probe",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "HealthEndpointPayloadViewer",
+              "props": {
+                "endpoint": "GET /api/health",
+                "statusCode": 200,
+                "allowPingTest": true
+              },
+              "images": null,
+              "styling": {
+                "jsonBox": "font-mono text-xs bg-muted/50 p-4 rounded-lg border border-border overflow-x-auto"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "jobs",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "API Health Endpoint Inspector",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ApiEventsStream",
+      "route": "/api/events",
+      "locked": false,
+      "sections": [
+        {
+          "title": "/api/events Real-Time Stream & Toast Simulator",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "LiveEventStreamInspector",
+              "props": {
+                "endpoint": "GET /api/events",
+                "allowSimulateAiReadyEvent": true,
+                "allowSimulateCustomerReplyEvent": true
+              },
+              "images": null,
+              "styling": {
+                "streamCard": "rounded-xl border border-border bg-card font-mono text-xs"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "jobs",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Live Events & Polling Stream Inspector",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ApiExplorer",
+      "route": "/api",
+      "locked": false,
+      "sections": [
+        {
+          "title": "DeskPilot REST & Polling API Endpoints",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "RestEndpointsDirectory",
+              "props": {
+                "endpoints": [
+                  {
+                    "path": "/api/health",
+                    "route": "/api/health",
+                    "method": "GET",
+                    "description": "PostgreSQL connection status, queue depth, and worker heartbeat."
+                  },
+                  {
+                    "path": "/api/events",
+                    "route": "/api/events",
+                    "method": "GET",
+                    "description": "Live SSE / HTTP polling feed for ticket status updates and AI draft notifications."
+                  },
+                  {
+                    "path": "/api/tickets",
+                    "route": "/api/tickets",
+                    "method": "GET",
+                    "description": "Paginated tickets payload with embedded AI draft status and category metadata."
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "grid": "grid grid-cols-1 md:grid-cols-3 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "REST & Polling API Console",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ApiTicketsEndpoint",
+      "route": "/api/tickets",
+      "locked": false,
+      "sections": [
+        {
+          "title": "/api/tickets JSON Resource & Query Parameter Tester",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "TicketsApiJsonInspector",
+              "props": {
+                "endpoint": "GET /api/tickets",
+                "allowFilterByStatus": true,
+                "allowFilterByAiState": true
+              },
+              "images": null,
+              "styling": {
+                "payloadCard": "font-mono text-xs bg-muted/40 p-4 rounded-xl border border-border overflow-x-auto"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "tickets",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "API Tickets Payload Inspector",
+      "required_imports": [
+        "lucide-react",
+        "react-router-dom"
+      ],
+      "has_dynamic_params": false
+    }
+  ],
+  "layout": {
+    "name": "Layout",
+    "props": {
+      "navItems": [
+        {
+          "icon": "LayoutDashboard",
+          "label": "Overview",
+          "route": "/"
+        },
+        {
+          "icon": "LifeBuoy",
+          "label": "Portal",
+          "route": "/portal"
+        },
+        {
+          "icon": "Inbox",
+          "label": "Agent Queue",
+          "route": "/agent"
+        },
+        {
+          "icon": "ShieldCheck",
+          "label": "Admin",
+          "route": "/admin"
+        },
+        {
+          "icon": "KeyRound",
+          "label": "Demo Login",
+          "route": "/login"
+        }
+      ],
+      "liveStatus": "Live Connected",
+      "projectName": "DeskPilot",
+      "rolePresets": [
+        {
+          "id": "customer",
+          "label": "Customer: Alex",
+          "defaultRoute": "/portal"
+        },
+        {
+          "id": "agent",
+          "label": "Agent: Jordan",
+          "defaultRoute": "/agent/tickets"
+        },
+        {
+          "id": "admin",
+          "label": "Admin: Morgan",
+          "defaultRoute": "/admin/analytics"
+        }
+      ],
+      "workerStatus": "Worker: Active | Queue: 2 pending",
+      "brandSubtitle": "AI-Assisted Support & Triage"
+    },
+    "styling": {
+      "main": "flex-1 w-full min-w-0 lg:pl-64 flex flex-col",
+      "shell": "min-h-screen bg-background text-foreground flex flex-col lg:flex-row",
+      "header": "sticky top-0 z-20 h-16 border-b border-border bg-background/95 backdrop-blur px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4",
+      "content": "flex-1 w-full min-w-0 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6",
+      "sidebar": "hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-border bg-card/80 backdrop-blur-md z-30"
+    },
+    "has_state": true,
+    "image_urls": null,
+    "data_source": null,
+    "event_handlers": [
+      "onClick",
+      "onKeyDown"
+    ],
+    "image_keywords": null,
+    "shadcn_components": [
+      "Button",
+      "Sheet",
+      "SheetContent",
+      "SheetTrigger",
+      "DropdownMenu",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuLabel",
+      "DropdownMenuSeparator",
+      "DropdownMenuTrigger",
+      "Avatar",
+      "AvatarFallback",
+      "Tooltip",
+      "TooltipContent",
+      "TooltipProvider",
+      "TooltipTrigger",
+      "Separator"
+    ]
+  },
+  "design_notes": "Deep slate and navy foundation engineered for intense support workflows. Indigo and violet accents distinctly identify AI-generated elements (suggestions, categorization, draft replies). Semantic colors provide instant triage recognition: Emerald for resolved and AI ready, Amber for pending jobs and in-progress tickets, and Rose for urgent priorities and worker failures. Monospace typography handles ticket IDs and queue diagnostics with pinpoint precision.",
+  "project_name": "DeskPilot",
+  "design_tokens": {
+    "dark": {
+      "card": "#111827",
+      "ring": "#818cf8",
+      "input": "#1e293b",
+      "muted": "#1e293b",
+      "accent": "#312e81",
+      "border": "#1e293b",
+      "radius": "0.5rem",
+      "primary": "#f8fafc",
+      "secondary": "#1f2937",
+      "background": "#0b0f19",
+      "foreground": "#f8fafc",
+      "destructive": "#e11d48",
+      "card_foreground": "#f8fafc",
+      "muted_foreground": "#94a3b8",
+      "accent_foreground": "#c7d2fe",
+      "primary_foreground": "#0f172a",
+      "secondary_foreground": "#f8fafc",
+      "destructive_foreground": "#ffffff"
+    },
+    "light": {
+      "card": "#ffffff",
+      "ring": "#6366f1",
+      "input": "#e2e8f0",
+      "muted": "#f1f5f9",
+      "accent": "#e0e7ff",
+      "border": "#e2e8f0",
+      "radius": "0.5rem",
+      "primary": "#0f172a",
+      "secondary": "#f1f5f9",
+      "background": "#f8fafc",
+      "foreground": "#0f172a",
+      "destructive": "#e11d48",
+      "card_foreground": "#0f172a",
+      "muted_foreground": "#64748b",
+      "accent_foreground": "#3730a3",
+      "primary_foreground": "#ffffff",
+      "secondary_foreground": "#0f172a",
+      "destructive_foreground": "#ffffff"
+    },
+    "gradients": null,
+    "typography": {
+      "body": "Inter",
+      "heading": "Inter"
+    }
+  },
+  "layout_archetype": "dashboard",
+  "shared_components": [
+    {
+      "name": "AiCopilotCard",
+      "props": {
+        "states": [
+          "pending",
+          "ready",
+          "failed"
+        ],
+        "allowRetry": true,
+        "allowDraftInsert": true,
+        "allowModelToggle": true,
+        "allowCategoryAccept": true
+      },
+      "images": null,
+      "styling": {
+        "readyBox": "bg-primary/10 border-primary/30",
+        "container": "border-primary/40 bg-primary/5 rounded-xl shadow-sm transition-all",
+        "failedBanner": "bg-destructive/10 border-destructive/30 text-destructive",
+        "pendingPulse": "animate-pulse bg-amber-500/10 border-amber-500/30 text-amber-300"
+      },
+      "has_state": true,
+      "image_urls": null,
+      "data_source": "tickets",
+      "event_handlers": [
+        "onClick",
+        "onChange"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardDescription",
+        "CardContent",
+        "CardFooter",
+        "Badge",
+        "Button",
+        "Textarea",
+        "Select",
+        "SelectTrigger",
+        "SelectValue",
+        "SelectContent",
+        "SelectItem",
+        "Alert",
+        "AlertTitle",
+        "AlertDescription"
+      ]
+    },
+    {
+      "name": "TicketStatusBadge",
+      "props": {
+        "statusVariants": {
+          "open": "Indigo",
+          "closed": "Slate",
+          "resolved": "Emerald",
+          "in_progress": "Amber"
+        },
+        "showMonospaceId": true,
+        "priorityVariants": {
+          "low": "Muted Slate",
+          "high": "Amber",
+          "medium": "Sky Blue",
+          "urgent": "Vibrant Rose"
+        }
+      },
+      "images": null,
+      "styling": {
+        "badge": "font-medium text-xs px-2.5 py-0.5 rounded-full border transition-colors",
+        "monoId": "font-mono text-xs text-muted-foreground tracking-tight"
+      },
+      "has_state": false,
+      "image_urls": null,
+      "data_source": "tickets",
+      "event_handlers": [
+        "onClick"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Badge",
+        "Tooltip",
+        "TooltipContent",
+        "TooltipProvider",
+        "TooltipTrigger"
+      ]
+    },
+    {
+      "name": "LivePollingIndicator",
+      "props": {
+        "endpoint": "/api/events",
+        "latestToast": "AI Draft Ready for Ticket #1042",
+        "pollIntervalMs": 3000,
+        "targetTicketId": "1042"
+      },
+      "images": null,
+      "styling": {
+        "pill": "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/80 border border-border text-xs font-mono"
+      },
+      "has_state": true,
+      "image_urls": null,
+      "data_source": "jobs",
+      "event_handlers": [
+        "onClick"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Badge",
+        "Button",
+        "Popover",
+        "PopoverTrigger",
+        "PopoverContent"
+      ]
+    },
+    {
+      "name": "RoleSwitcherBar",
+      "props": {
+        "presets": [
+          {
+            "name": "Alex Rivera",
+            "role": "customer",
+            "badge": "Customer: Alex",
+            "targetRoute": "/portal"
+          },
+          {
+            "name": "Jordan Chen",
+            "role": "agent",
+            "badge": "Agent: Jordan",
+            "targetRoute": "/agent/tickets"
+          },
+          {
+            "name": "Morgan Vance",
+            "role": "admin",
+            "badge": "Admin: Morgan",
+            "targetRoute": "/admin/analytics"
+          }
+        ],
+        "showQueueDepth": true,
+        "showSseHeartbeat": true
+      },
+      "images": null,
+      "styling": {
+        "bar": "flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg bg-card border border-border text-sm"
+      },
+      "has_state": true,
+      "image_urls": null,
+      "data_source": "users",
+      "event_handlers": [
+        "onClick"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Card",
+        "Button",
+        "Badge",
+        "Separator"
+      ]
+    }
+  ]
+}

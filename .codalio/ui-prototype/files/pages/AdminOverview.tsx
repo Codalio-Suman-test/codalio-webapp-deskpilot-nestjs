@@ -1,0 +1,239 @@
+import TicketStatusBadge from "../components/TicketStatusBadge";
+import { AlertTriangle, ArrowRight, BarChart3, CheckCircle2, Database, RefreshCw, ShieldCheck, Tags, Users } from "lucide-react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Badge } from "../components/ui/badge";
+import { Button } from "../components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/ui/table";
+
+function AdminOverviewSection0() {
+  const navigate = useNavigate();
+  const subRoutes = [
+    {
+      title: "Overview / Analytics",
+      description: "Ticket counts, status distribution, SLA compliance, and agent throughput.",
+      route: "/admin/analytics",
+      icon: BarChart3,
+    },
+    {
+      title: "Categories & Taxonomy",
+      description: "Manage classification categories and deterministic AI routing keywords.",
+      route: "/admin/categories",
+      icon: Tags,
+    },
+    {
+      title: "User Management",
+      description: "Provision Customer, Agent, and Admin roles across enterprise organizations.",
+      route: "/admin/users",
+      icon: Users,
+    },
+    {
+      title: "System Health",
+      description: "Single-PostgreSQL health, jobs queue inspector, and AI mode toggle.",
+      route: "/admin/system-health",
+      icon: Database,
+    },
+  ];
+  return (
+    <section className="space-y-4 w-full">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-card p-5">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge className="bg-indigo-600 text-white hover:bg-indigo-600 font-mono text-xs">
+              <ShieldCheck className="h-3 w-3 mr-1" />
+              Admin Command Console • Morgan Vance
+            </Badge>
+            <Badge variant="outline" className="font-mono text-xs bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30">
+              Worker: Active | Queue: 2 pending | 1 failed
+            </Badge>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">
+            DeskPilot Administration &amp; PostgreSQL Queue Control
+          </h1>
+        </div>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => navigate("/admin/system-health")}
+          className="h-8 text-xs font-mono"
+        >
+          Inspect PG Worker Heartbeat →
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {subRoutes.map((mod) => {
+          const IconComponent = mod.icon;
+          return (
+            <Card
+              key={mod.route}
+              className="border-border bg-card flex flex-col justify-between hover:border-indigo-500/40 transition-colors"
+            >
+              <CardHeader className="pb-2">
+                <div className="h-9 w-9 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-2">
+                  <IconComponent className="h-5 w-5" />
+                </div>
+                <CardTitle className="text-sm font-semibold">{mod.title}</CardTitle>
+                <CardDescription className="text-xs leading-relaxed">
+                  {mod.description}
+                </CardDescription>
+              </CardHeader>
+              <CardFooter className="pt-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate(mod.route)}
+                  className="w-full text-xs justify-between h-8"
+                >
+                  <span>Open Module</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </CardFooter>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function AdminOverviewSection1() {
+  const navigate = useNavigate();
+  const [jobs, setJobs] = useState([
+    { id: "job_9482a", ticket: "TKT-1042", state: "ready", latency: "1,380ms" },
+    { id: "job_9483b", ticket: "TKT-1043", state: "ready", latency: "1,120ms" },
+    { id: "job_9481f", ticket: "TKT-1041", state: "processing", latency: "420ms..." },
+    { id: "job_9479x", ticket: "TKT-1040", state: "failed", latency: "Timeout (3/3)" },
+  ]);
+
+  const agents = [
+    { name: "Jordan Chen", specialty: "Billing & Webhooks", active: 7, aiRate: "94%" },
+    { name: "Priya Patel", specialty: "Authentication & SSO", active: 5, aiRate: "91%" },
+    { name: "Lucas Meyer", specialty: "API & Integrations", active: 4, aiRate: "88%" },
+    { name: "Hannah Brooks", specialty: "Security & Compliance", active: 3, aiRate: "96%" },
+  ];
+
+  const handleRetryFailed = () => {
+    setJobs((prev) =>
+      prev.map((j) =>
+        j.state === "failed" ? { ...j, state: "ready", latency: "1,290ms (Retried)" } : j
+      )
+    );
+  };
+  return (
+    <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
+      <Card className="border-border bg-card">
+        <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="text-base font-semibold">
+              PostgreSQL Queue Execution Snapshot
+            </CardTitle>
+            <p className="text-xs text-muted-foreground">
+              Recent AI Copilot background jobs in `jobs` &amp; `failed_jobs`
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleRetryFailed}
+            className="h-8 text-xs gap-1.5"
+          >
+            <RefreshCw className="h-3.5 w-3.5 text-indigo-500" />
+            <span>Retry Failed Jobs</span>
+          </Button>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/40">
+                  <TableHead className="font-mono text-xs">Job ID</TableHead>
+                  <TableHead className="text-xs">Ticket</TableHead>
+                  <TableHead className="text-xs">State</TableHead>
+                  <TableHead className="text-xs">Latency</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {jobs.map((j) => (
+                  <TableRow key={j.id}>
+                    <TableCell className="font-mono text-xs font-medium">{j.id}</TableCell>
+                    <TableCell className="font-mono text-xs text-indigo-600 dark:text-indigo-400">
+                      {j.ticket}
+                    </TableCell>
+                    <TableCell>
+                      <TicketStatusBadge variant="ai" aiState={j.state} />
+                    </TableCell>
+                    <TableCell className="font-mono text-xs text-muted-foreground">
+                      {j.latency}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border-border bg-card">
+        <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="text-base font-semibold">
+              Active Agent Roster &amp; Load
+            </CardTitle>
+            <p className="text-xs text-muted-foreground">
+              Live ticket assignment distribution across support engineers
+            </p>
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => navigate("/admin/users")}
+            className="h-8 text-xs"
+          >
+            Manage Roster →
+          </Button>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow className="bg-muted/40">
+                  <TableHead className="text-xs">Agent</TableHead>
+                  <TableHead className="text-xs">Specialty</TableHead>
+                  <TableHead className="text-xs">Active Queue</TableHead>
+                  <TableHead className="text-xs">AI Acceptance</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {agents.map((ag) => (
+                  <TableRow key={ag.name}>
+                    <TableCell className="text-xs font-semibold">{ag.name}</TableCell>
+                    <TableCell>
+                      <Badge variant="secondary" className="text-xs">{ag.specialty}</Badge>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{ag.active} open</TableCell>
+                    <TableCell className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                      {ag.aiRate}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
+
+export default function AdminOverview() {
+  return (
+    <div className="w-full min-w-0 overflow-x-hidden">
+      <div className="flex flex-col gap-6 lg:gap-8 w-full min-w-0">
+        <AdminOverviewSection0 />
+        <AdminOverviewSection1 />
+      </div>
+    </div>
+  );
+}
