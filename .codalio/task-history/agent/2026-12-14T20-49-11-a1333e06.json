@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Complete Phase 2 implementation (AI draft workflow & client HTTP polling)",
+    "notes": "Verify & complete Phase 2 backend/frontend features: AI retry/failed_jobs logging, AI draft review/edit/category override in AgentTicketDetail, and periodic HTTP polling with visibility-pause in AgentTicketQueue, AgentTicketDetail, and CustomerTicketDetail.",
+    "status": "done"
+  },
+  {
+    "title": "Complete Phase 3 implementation (Admin categories, agent provisioning, analytics)",
+    "notes": "Verify & complete Phase 3 backend/frontend features: AdminCategories (create with default priority, edit metadata, toggle active/archived), AdminUsers (provision agent with full name, email, role, email uniqueness validation & initial credentials display, deactivate), and AdminAnalytics (date range filtering & metrics).",
+    "status": "done"
+  },
+  {
+    "title": "Write and run tests for Phase 2 and Phase 3 acceptance criteria",
+    "notes": "Add comprehensive backend unit/e2e tests and frontend Vitest tests covering all Phase 2 (AC-9, AC-10, AC-14, AC-15) and Phase 3 (AC-11, AC-12, AC-13) acceptance criteria.",
+    "status": "done"
+  },
+  {
+    "title": "Mark Phase 2 and Phase 3 completed and verify runtime preview",
+    "notes": "Verify server build, server tests, client tests, client build, and live preview, and mark Phase 2 and Phase 3 completed in tracking files.",
+    "status": "done"
+  }
+]

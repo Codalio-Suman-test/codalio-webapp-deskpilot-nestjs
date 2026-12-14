@@ -1,6 +1,6 @@
 import TicketStatusBadge from "../components/TicketStatusBadge";
 import { ChevronDown, ChevronUp, Keyboard, MoreHorizontal, RefreshCw, Search, Sparkles, UserPlus } from "lucide-react";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useModelIndex, useModelUpdate } from "@rhino-dev/rhino-react";
 import type { Tickets, Categories, Agents } from "../rhino";
@@ -128,6 +128,21 @@ export default function AgentTicketQueue() {
     await refetch();
     setLastPoll("0s ago (Synced)");
   };
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (typeof document !== "undefined" && (document.hidden || document.visibilityState === "hidden")) {
+        setLastPoll("Paused (Tab Hidden)");
+        return;
+      }
+      refetch();
+      setLastPoll("0s ago (Synced)");
+    }, 5000);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [refetch]);
 
   return (
     <div className="w-full min-w-0 overflow-x-hidden">

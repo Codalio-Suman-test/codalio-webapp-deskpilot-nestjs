@@ -1,7 +1,7 @@
 import AiCopilotCard from "../components/AiCopilotCard";
 import TicketStatusBadge from "../components/TicketStatusBadge";
 import { AlertCircle, ArrowLeft, CheckCircle2, Lock, MessageSquare, RefreshCw, Send, UserCheck } from "lucide-react";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useModelIndex, useModelShow, useModelStore, useModelUpdate, useOrganization } from "@rhino-dev/rhino-react";
 import type { Tickets, TicketReplies, Categories, Agents } from "../rhino";
@@ -200,6 +200,40 @@ export default function AgentTicketDetail() {
     );
   };
 
+  const handleCategoryChange = (nextCategoryId: string) => {
+    setErrorMsg(null);
+    const parsedCatId = Number(nextCategoryId);
+    if (!Number.isFinite(parsedCatId) || parsedCatId <= 0) return;
+    updateTicket.mutate(
+      {
+        id: resolvedTicketId,
+        data: { category_id: parsedCatId },
+      },
+      {
+        onSuccess: () => {
+          const matched = categories.find((c) => Number(c.id) === parsedCatId);
+          setFeedbackToast(`Category updated to ${matched?.name || nextCategoryId}.`);
+          refetchTicket();
+        },
+        onError: (err) => setErrorMsg(formatMutationError(err).summary),
+      },
+    );
+  };
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (typeof document !== "undefined" && (document.hidden || document.visibilityState === "hidden")) {
+        return;
+      }
+      refetchTicket();
+      refetchReplies();
+    }, 3000);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [refetchTicket, refetchReplies]);
+
   const handlePostReply = (markResolved: boolean) => {
     setErrorMsg(null);
     if (!composerText.trim()) {
@@ -311,7 +345,7 @@ export default function AgentTicketDetail() {
             </Select>
 
             <Select value={currentPriority} onValueChange={handlePriorityChange}>
-              <SelectTrigger className="h-8 text-xs w-32">
+              <SelectTrigger className="h-8 text-xs w-32" data-testid="priority-select-trigger">
                 <SelectValue placeholder="Priority" />
               </SelectTrigger>
               <SelectContent>
@@ -319,6 +353,24 @@ export default function AgentTicketDetail() {
                 <SelectItem value="medium">Medium</SelectItem>
                 <SelectItem value="high">High</SelectItem>
                 <SelectItem value="urgent">Urgent</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Select
+              value={ticket?.category_id ? String(ticket.category_id) : ""}
+              onValueChange={handleCategoryChange}
+            >
+              <SelectTrigger className="h-8 text-xs w-44" data-testid="category-select-trigger">
+                <SelectValue placeholder={categoryName} />
+              </SelectTrigger>
+              <SelectContent>
+                {categories
+                  .filter((c) => c.is_active !== false)
+                  .map((c) => (
+                    <SelectItem key={String(c.id)} value={String(c.id)}>
+                      {String(c.name)}
+                    </SelectItem>
+                  ))}
               </SelectContent>
             </Select>
 

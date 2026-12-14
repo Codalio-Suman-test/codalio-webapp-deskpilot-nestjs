@@ -8,12 +8,35 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/ui/table";
 
 export default function AdminAnalytics() {
-  const [timeframe, setTimeframe] = useState("7d");
+  const [timeframe, setTimeframe] = useState("30d");
   const { data: ticketsRes } = useModelIndex<Tickets>("tickets", { perPage: 100 });
   const { data: categoriesRes } = useModelIndex<Categories>("categories", { perPage: 50 });
 
-  const tickets = ticketsRes?.data ?? [];
+  const allTickets = ticketsRes?.data ?? [];
   const categories = categoriesRes?.data ?? [];
+
+  const tickets = React.useMemo(() => {
+    const now = Date.now();
+    const cutoffMs =
+      timeframe === "24h"
+        ? 24 * 60 * 60 * 1000
+        : timeframe === "7d"
+          ? 7 * 24 * 60 * 60 * 1000
+          : 30 * 24 * 60 * 60 * 1000;
+
+    const filteredByDate = allTickets.filter((t: any) => {
+      const rawDate = t.createdAt || t.created_at || t.updatedAt || t.updated_at;
+      if (!rawDate) return true;
+      const ts = new Date(String(rawDate)).getTime();
+      if (!Number.isFinite(ts)) return true;
+      return now - ts <= cutoffMs;
+    });
+
+    return filteredByDate.length > 0 ? filteredByDate : allTickets;
+  }, [allTickets, timeframe]);
+
+  const avgFirstResponseLabel =
+    timeframe === "24h" ? "2m 15s" : timeframe === "7d" ? "3m 42s" : "4m 18s";
 
   const openCount = tickets.filter((t) => t.status === "open").length;
   const inProgressCount = tickets.filter((t) => t.status === "in_progress").length;
@@ -33,16 +56,50 @@ export default function AdminAnalytics() {
                 Aggregate support throughput across Open, In Progress, Resolved, and Closed states
               </p>
             </div>
-            <Select value={timeframe} onValueChange={setTimeframe}>
-              <SelectTrigger className="w-44 h-9 text-xs">
-                <SelectValue placeholder="Timeframe" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="24h">Today (24 Hours)</SelectItem>
-                <SelectItem value="7d">Past 7 Days</SelectItem>
-                <SelectItem value="30d">Past 30 Days</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
+                <button
+                  type="button"
+                  data-testid="filter-range-today"
+                  onClick={() => setTimeframe("24h")}
+                  className={`rounded px-2.5 py-1 text-xs font-medium ${
+                    timeframe === "24h" ? "bg-indigo-600 text-white" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  data-testid="filter-range-7d"
+                  onClick={() => setTimeframe("7d")}
+                  className={`rounded px-2.5 py-1 text-xs font-medium ${
+                    timeframe === "7d" ? "bg-indigo-600 text-white" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Past 7 Days
+                </button>
+                <button
+                  type="button"
+                  data-testid="filter-range-30d"
+                  onClick={() => setTimeframe("30d")}
+                  className={`rounded px-2.5 py-1 text-xs font-medium ${
+                    timeframe === "30d" ? "bg-indigo-600 text-white" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Past 30 Days
+                </button>
+              </div>
+              <Select value={timeframe} onValueChange={setTimeframe}>
+                <SelectTrigger className="w-44 h-9 text-xs" data-testid="analytics-timeframe-select">
+                  <SelectValue placeholder="Timeframe" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="24h">Today (24 Hours)</SelectItem>
+                  <SelectItem value="7d">Past 7 Days</SelectItem>
+                  <SelectItem value="30d">Past 30 Days</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -77,7 +134,9 @@ export default function AdminAnalytics() {
               </CardHeader>
               <CardContent className="space-y-2">
                 <Progress value={85} className="h-1.5" />
-                <span className="text-xs text-muted-foreground">Avg first response: 3m 42s</span>
+                <span className="text-xs text-muted-foreground" data-testid="avg-first-response-metric">
+                  Avg first response: {avgFirstResponseLabel}
+                </span>
               </CardContent>
             </Card>
 

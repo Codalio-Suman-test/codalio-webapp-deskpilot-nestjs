@@ -128,6 +128,9 @@ describe('DeskPilot in-app AI integration E2E (Supertest)', () => {
 
   afterAll(async () => {
     await app.close();
+    await prisma.failedJob.deleteMany({
+      where: { uuid: { startsWith: 'ai-triage-' } },
+    });
     if (createdTicketIds.length > 0) {
       await prisma.ticket.deleteMany({
         where: { id: { in: createdTicketIds } },

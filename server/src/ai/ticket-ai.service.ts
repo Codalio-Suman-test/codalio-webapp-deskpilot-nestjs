@@ -159,6 +159,32 @@ export class TicketAiService {
         ai_draft_status: 'failed',
         ai_draft_error: message,
       });
+      if (organizationId) {
+        try {
+          const failedJobsDelegate = this.scope.delegate('failed-jobs');
+          if (
+            failedJobsDelegate &&
+            typeof failedJobsDelegate.create === 'function'
+          ) {
+            await failedJobsDelegate.create({
+              data: {
+                organizationId,
+                uuid: `ai-triage-${ticket.id}-${Date.now()}`,
+                connection: 'database',
+                queue: 'ai-triage',
+                payload: JSON.stringify({
+                  ticketId: ticket.id,
+                  displayName: 'ProcessTicketAiDraft',
+                }),
+                exception: message,
+                failed_at: new Date(),
+              },
+            });
+          }
+        } catch {
+          // Best-effort logging to failed_jobs table
+        }
+      }
       this.logger.warn(
         `AI triage failed for ticket ${ticket.id} in organization ${organizationId}: ${message}`,
       );

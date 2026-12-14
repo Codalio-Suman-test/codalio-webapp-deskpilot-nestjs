@@ -1,6 +1,6 @@
 import TicketStatusBadge from "../components/TicketStatusBadge";
 import { AlertCircle, ArrowLeft, CheckCircle2, Info, PlusCircle, RefreshCw, Send, ShieldCheck } from "lucide-react";
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useModelIndex, useModelShow, useModelStore } from "@rhino-dev/rhino-react";
 import type { Tickets, TicketReplies, Categories, Agents } from "../rhino";
@@ -69,6 +69,20 @@ export default function CustomerTicketDetail() {
 
   const currentStatus = String(ticket?.status || "open");
   const isResolvedOrClosed = currentStatus === "resolved" || currentStatus === "closed";
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (typeof document !== "undefined" && (document.hidden || document.visibilityState === "hidden")) {
+        return;
+      }
+      refetchTicket();
+      refetchReplies();
+    }, 5000);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, [refetchTicket, refetchReplies]);
 
   const handleSendReply = (e: React.FormEvent) => {
     e.preventDefault();
