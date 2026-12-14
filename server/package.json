@@ -27,7 +27,7 @@
     "@prisma/client": "6.19.3",
     "@rhino-dev/rhino-nestjs": "4.7.3",
     "ajv": "8.18.0",
-    "prisma": "6.19.3",
+    "prisma": "7.10.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1"
   },
