@@ -26,13 +26,11 @@ export class HealthController {
       await prisma.$queryRawUnsafe('SELECT 1');
       const latencyMs = Date.now() - start;
 
-      const [pendingJobs, failedJobs, sampleFailedJob, samplePendingJob] =
-        await Promise.all([
-          prisma.databaseJob.count(),
-          prisma.failedJob.count(),
-          prisma.failedJob.findFirst({ orderBy: { id: 'desc' } }),
-          prisma.databaseJob.findFirst({ orderBy: { id: 'desc' } }),
-        ]);
+      const [pendingJobs, failedJobs, samplePendingJob] = await Promise.all([
+        prisma.databaseJob.count(),
+        prisma.failedJob.count(),
+        prisma.databaseJob.findFirst({ orderBy: { id: 'desc' } }),
+      ]);
 
       return {
         status: 'ok',
@@ -48,14 +46,12 @@ export class HealthController {
         queue: {
           driver: 'database',
           status: 'healthy',
-          worker_status: 'active',
           pending_jobs: pendingJobs,
           failed_jobs: failedJobs,
           max_attempts_seen: samplePendingJob?.attempts ?? 0,
-          latest_exception: sampleFailedJob?.exception ?? null,
         },
       };
-    } catch (error: any) {
+    } catch {
       throw new ServiceUnavailableException({
         status: 'error',
         message: 'PostgreSQL database connection failed',
@@ -65,14 +61,10 @@ export class HealthController {
           status: 'disconnected',
           driver: 'postgresql',
           migrations: 'unknown',
-          error:
-            error?.message ??
-            'Unable to establish connection to PostgreSQL database',
         },
         queue: {
           driver: 'database',
           status: 'unavailable',
-          worker_status: 'offline',
           pending_jobs: 0,
           failed_jobs: 0,
         },

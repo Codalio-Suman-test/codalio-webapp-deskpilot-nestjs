@@ -279,13 +279,7 @@ export class TicketAiService {
         driver: 'database',
         pending_jobs: pendingJobs,
         failed_jobs: failedJobs,
-        worker_status: 'active',
         processing_mode: 'in_process',
-      },
-      worker: {
-        status: 'active',
-        processing_mode: 'in_process',
-        ready: provider.configured,
       },
       timestamp: new Date().toISOString(),
     };

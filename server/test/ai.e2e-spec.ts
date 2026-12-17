@@ -713,8 +713,7 @@ describe('DeskPilot in-app AI integration E2E (Supertest)', () => {
         expect(res.body.queue.driver).toBe('database');
         expect(typeof res.body.queue.pending_jobs).toBe('number');
         expect(typeof res.body.queue.failed_jobs).toBe('number');
-        expect(res.body.queue.worker_status).toBe('active');
-        expect(res.body.worker.status).toBe('active');
+        expect(res.body.queue.processing_mode).toBe('in_process');
       } finally {
         for (const key of AI_ENV_KEYS) {
           if (saved[key] === undefined) delete process.env[key];

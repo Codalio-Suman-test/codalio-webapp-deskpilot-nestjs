@@ -25,6 +25,25 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## Deployment
+
+One image, several settings. Everything below comes from environment variables; no `.env` file is used in production.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | yes | PostgreSQL connection (one database for the app). |
+| `JWT_SECRET` | yes | Signs sign-in tokens. The app refuses to start without it. Keep it secret and the same across replicas. |
+| `PORT` | no | Listening port, default `8080`, bound to `0.0.0.0`. |
+| `APP_AI_BASE_URL`, `APP_AI_API_KEY`, `APP_AI_MODEL` | no | AI provider. When any is empty, AI endpoints return 503. |
+| `SEED_DEMO_DATA` | no | `true` seeds demo and test accounts. Never set it in production. |
+
+- **Start:** `npm run start:prod` (runs `dist/src/main.js`, built by `npm run build`).
+- **Migrate:** run once per deployment, separately from startup: `npx prisma migrate deploy --schema=prisma/schema.prisma`.
+- **Seed:** `npm run seed` creates the three roles in every environment. Organizations, permissions and demo or test data are created only when `SEED_DEMO_DATA=true`.
+- **Health:** `GET /api/health`, no login required.
+- **Processes:** one web process. Ticket AI runs inline during the request; there is no separate worker.
+- **Uploads:** none. Files are not stored, so no S3 bucket is needed.
+
 ## Project setup
 
 ```bash

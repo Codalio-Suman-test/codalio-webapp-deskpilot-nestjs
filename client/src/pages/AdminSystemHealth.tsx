@@ -116,9 +116,6 @@ export default function AdminSystemHealth() {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm font-semibold">Database Queue Metrics</CardTitle>
-                  <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 font-mono text-xs">
-                    Worker: {healthData?.queue?.worker_status || "active"}
-                  </Badge>
                 </div>
                 <CardDescription className="text-xs font-mono">
                   Pending Jobs: {healthData?.queue?.pending_jobs ?? activeJobs.length} • Failed Jobs:{" "}

@@ -26,7 +26,7 @@ export default function Login() {
 
   const [activeId, setActiveId] = useState("agent");
   const [email, setEmail] = useState("alex.rivera@acme.io");
-  const [password, setPassword] = useState("password123");
+  const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -48,7 +48,11 @@ export default function Login() {
   const serverUsers = usersRes?.data ?? [];
 
   const presets = useMemo(() => {
-    const configs = Object.values(DEMO_PRESET_CREDENTIALS);
+    // Demo role buttons only in builds that set VITE_DEMO_LOGINS=true.
+    const configs =
+      import.meta.env.VITE_DEMO_LOGINS === 'true'
+        ? Object.values(DEMO_PRESET_CREDENTIALS)
+        : [];
     return configs.map((cfg) => {
       const matchedUser = serverUsers.find(
         (u) => String(u.email || "").toLowerCase() === cfg.email.toLowerCase(),

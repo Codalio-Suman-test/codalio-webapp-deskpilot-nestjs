@@ -1,1 +1,0 @@
-{"version":3,"file":"rhino.models.js","sourceRoot":"","sources":["../../../src/codalio/rhino.models.ts"],"names":[],"mappings":";;;AAOA,2DAA6D;AAEhD,QAAA,aAAa,GAAG;IAC3B,YAAY,EAAE;QACZ,KAAK,EAAE,UAAU;QACjB,MAAM,EAAE,0CAAsB;QAC9B,qBAAqB,EAAE,IAAI;QAC3B,eAAe,EAAE,CAAC,MAAM,CAAC;QACzB,aAAa,EAAE,CAAC,OAAO,EAAE,QAAQ,EAAE,SAAS,CAAC;KAC9C;CACF,CAAC"}

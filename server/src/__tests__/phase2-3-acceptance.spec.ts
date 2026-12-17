@@ -184,7 +184,7 @@ describe('Phase 2 & Phase 3 Backend Acceptance Criteria Suite (AC-9.1 through AC
       const { service, ctx } = buildMockAiService();
       const sysStatus = await service.getSystemStatus(ctx);
       expect(sysStatus.queue.driver).toBe('database');
-      expect(sysStatus.worker.status).toBe('active');
+      expect(sysStatus.queue.processing_mode).toBe('in_process');
     });
 
     it('AC-9.6: The data model stores ai draft content and the application uses it as described in this story.', () => {

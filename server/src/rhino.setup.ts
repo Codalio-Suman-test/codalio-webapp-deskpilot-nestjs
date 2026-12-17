@@ -37,6 +37,12 @@ class ReadOnlyAuthenticatedPolicy extends ResourcePolicy {
   }
 }
 
+// No default signing key: a key that is public in the repo lets anyone sign valid tokens.
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+  throw new Error('JWT_SECRET is not set. Set it in the environment; there is no default.');
+}
+
 export const rhinoConfig = {
   prismaClient: prisma,
   models: {
@@ -236,7 +242,7 @@ export const rhinoConfig = {
     userOrganizationModel: 'userRole',
   },
   auth: {
-    jwtSecret: process.env.JWT_SECRET ?? '***REMOVED***',
+    jwtSecret,
     jwtExpiresIn: '7d',
     userModel: 'user',
     emailField: 'email',

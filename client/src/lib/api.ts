@@ -26,7 +26,7 @@ export const DEMO_PRESET_CREDENTIALS: Record<string, DemoPresetCredential> = {
     label: 'Customer',
     persona: 'Alex Rivera',
     email: 'alex.rivera@acme.io',
-    password: 'password123',
+    password: import.meta.env.VITE_DEMO_PASSWORD ?? '',
     roleTitle: 'Support Customer (DeskPilot Demo Org)',
     badge: 'ROLE_CUSTOMER',
     description:
@@ -39,7 +39,7 @@ export const DEMO_PRESET_CREDENTIALS: Record<string, DemoPresetCredential> = {
     label: 'Agent',
     persona: 'Jordan Chen',
     email: 'jordan.chen@deskpilot.io',
-    password: 'password123',
+    password: import.meta.env.VITE_DEMO_PASSWORD ?? '',
     roleTitle: 'Senior Support Agent',
     badge: 'ROLE_AGENT',
     description:
@@ -52,7 +52,7 @@ export const DEMO_PRESET_CREDENTIALS: Record<string, DemoPresetCredential> = {
     label: 'Admin',
     persona: 'Morgan Vance',
     email: 'morgan.vance@deskpilot.io',
-    password: 'password123',
+    password: import.meta.env.VITE_DEMO_PASSWORD ?? '',
     roleTitle: 'Support Administrator',
     badge: 'ROLE_ADMIN',
     description:
