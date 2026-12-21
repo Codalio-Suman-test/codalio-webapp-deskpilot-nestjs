@@ -29,6 +29,7 @@ The repository has no Dockerfile: the deployment engine builds the API with its 
 
 - **web** is the only process. It binds to `0.0.0.0`. AI triage runs inline during the request, so there is no worker.
 - There is no scheduled work.
+- **Shutdown:** on SIGTERM the API stops taking new requests, finishes the ones in flight, closes the database connection and exits. Each AI call times out after 12 seconds, so a triage request (two calls) ends inside a 30-second stop window. A triage cut short by a forced stop stays `pending`; **Re-run Worker** on the ticket (`POST /api/{organization}/tickets/{id}/ai/retry`) runs it again.
 
 ### Migrations
 

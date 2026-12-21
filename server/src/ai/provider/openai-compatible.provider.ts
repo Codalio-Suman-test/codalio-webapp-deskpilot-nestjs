@@ -17,7 +17,8 @@ import type {
  */
 @Injectable()
 export class OpenAiCompatibleProvider implements AiProvider {
-  private static readonly DEFAULT_TIMEOUT_MS = 15000;
+  // Triage makes two calls in one request: 2 x 12 s stays inside the 30 s a container gets to stop.
+  private static readonly DEFAULT_TIMEOUT_MS = 12000;
   private readonly logger = new Logger(OpenAiCompatibleProvider.name);
 
   constructor(private readonly aiConfig: AiConfigService) {}
