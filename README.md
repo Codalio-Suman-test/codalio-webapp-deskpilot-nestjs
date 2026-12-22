@@ -25,7 +25,7 @@ The repository has no Dockerfile: the deployment engine builds the API with its 
 
 | Service | Context | Command | Port | Public |
 | --- | --- | --- | --- | --- |
-| `web` | `server` | `npm run start:prod` (runs `node dist/src/main.js`, the image default) | `PORT`, default 8080 | yes |
+| `web` | `server` | image default (`node dist/src/main.js`) | `PORT`, default 8080 | yes |
 
 - **web** is the only process. It binds to `0.0.0.0`. AI triage runs inline during the request, so there is no worker.
 - There is no scheduled work.
@@ -36,8 +36,10 @@ The repository has no Dockerfile: the deployment engine builds the API with its 
 Run once per deployment, before the new version starts:
 
 ```sh
-npx prisma migrate deploy --schema=prisma/schema.prisma
+node_modules/.bin/prisma migrate deploy --schema=prisma/schema.prisma && node dist/prisma/seed.js
 ```
+
+`prisma migrate deploy` applies the migrations. `node dist/prisma/seed.js` is the compiled seed, which `npm run build` writes next to the app, so the command needs no npm, npx or ts-node. It creates the roles and the first admin (see [Seed data](#seed-data)). The command is safe on an empty database and on every later deployment.
 
 ### Health check
 
@@ -63,9 +65,12 @@ The client calls the API at `/api` on its own address, so the host must route `/
 | `APP_AI_BASE_URL` | yes for AI | | Base URL of the AI provider's chat-completions API. |
 | `APP_AI_API_KEY` | yes for AI | | Key for the AI provider. |
 | `APP_AI_MODEL` | yes for AI | | Model name. When any of the three AI variables is empty, the AI endpoints return `503`. |
+| `ADMIN_EMAIL` | yes | | Email of the first admin, created by the migration command on the first deployment. |
+| `ADMIN_PASSWORD` | yes | | Password of the first admin. Used only when the admin is created; later changes have no effect. |
+| `ADMIN_ORGANIZATION_NAME` | no | `DeskPilot` | Name of the first organization. |
 | `SEED_DEMO_DATA` | no | empty | `true` seeds demo and test accounts. Never set it in production. |
 
-Secrets: `JWT_SECRET` and `APP_AI_API_KEY`. Supply them through the deployment's secret store, never in the image or the repository.
+Secrets: `JWT_SECRET`, `APP_AI_API_KEY` and `ADMIN_PASSWORD`. Supply them through the deployment's secret store, never in the image or the repository.
 
 Client build variables (public, compiled into the bundle):
 
@@ -81,7 +86,37 @@ The app stores no files, so it needs no S3 bucket.
 
 ### Seed data
 
-`npx prisma db seed` runs `prisma/seed.ts` with `ts-node`, a development dependency. It creates the three roles. Organizations, permissions and demo or test data are created only with `SEED_DEMO_DATA=true`.
+The seed runs on every deployment, as the end of the migration command (`node dist/prisma/seed.js`). Locally, `npx prisma db seed` runs the same file from source with `ts-node`. Each run creates what is missing and changes nothing else:
+
+- **Always:** the three roles (`admin`, `agent`, `customer`).
+- **When `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set:** the first organization (`ADMIN_ORGANIZATION_NAME`), its role permissions and one `admin` user. An existing admin is never changed. Setting only one of the two variables stops the command with an error.
+- **Only with `SEED_DEMO_DATA=true`:** demo organizations, permissions and demo or test data. For development and demos only.
+
+### Verify a deployment
+
+Run these against a new deployment. `APP` is the app's public address, and `ADMIN_EMAIL` and `ADMIN_PASSWORD` are the values the deployment uses. The commands need `curl` and `jq`. The app has no file uploads.
+
+1. **Health:** `curl -fsS -o /dev/null -w '%{http_code}\n' "$APP/api/health"` prints `200`.
+2. **Sign in:** open `$APP/login` and sign in as the admin; the admin overview opens. Over the API:
+
+   ```sh
+   LOGIN=$(curl -fsS -X POST "$APP/api/auth/login" -H 'Content-Type: application/json' \
+     -d "$(jq -n --arg email "$ADMIN_EMAIL" --arg password "$ADMIN_PASSWORD" '{$email, $password}')")
+   ORG=$(echo "$LOGIN" | jq -r .organization_slug)
+   AUTH="Authorization: Bearer $(echo "$LOGIN" | jq -r .token)"
+   ```
+
+3. **Create records:** a category under **Admin → Categories**, then a ticket under **Customer portal → New ticket** (`/portal/tickets/new`). Over the API:
+
+   ```sh
+   JSON='Content-Type: application/json'
+   CATEGORY=$(curl -fsS -X POST "$APP/api/$ORG/categories" -H "$AUTH" -H "$JSON" \
+     -d '{"name":"Billing","slug":"billing"}' | jq -r .id)
+   curl -fsS -X POST "$APP/api/$ORG/tickets" -H "$AUTH" -H "$JSON" \
+     -d "{\"subject\":\"Cannot download invoice\",\"description\":\"The download button does nothing.\",\"priority\":\"medium\",\"category_id\":$CATEGORY}" | jq -r .id
+   ```
+
+4. **AI triage (with the three `APP_AI_*` variables set):** open the ticket under **Agent → Tickets** and run the AI triage; it finishes within the request.
 
 ## Local development
 

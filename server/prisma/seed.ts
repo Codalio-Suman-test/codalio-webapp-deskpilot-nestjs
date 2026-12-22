@@ -70,6 +70,19 @@ const CUSTOMER_PERMISSIONS = [
   'ticket-replies.store',
 ];
 
+async function upsertOrgRolePermissions(
+  organizationId: number,
+  rolePermissions: Array<[number, string[]]>,
+) {
+  for (const [roleId, permissions] of rolePermissions) {
+    await prisma.orgRolePermission.upsert({
+      where: { organizationId_roleId: { organizationId, roleId } },
+      update: { permissions },
+      create: { organizationId, roleId, permissions },
+    });
+  }
+}
+
 async function main() {
   const passwordHash = await bcrypt.hash('password', 10);
   const demoPasswordHash = await bcrypt.hash('password123', 10);
@@ -93,6 +106,64 @@ async function main() {
     create: { slug: 'customer', name: 'Support Customer' },
   });
 
+  const rolePermissions: Array<[number, string[]]> = [
+    [adminRole.id, ADMIN_PERMISSIONS],
+    [agentRole.id, AGENT_PERMISSIONS],
+    [customerRole.id, CUSTOMER_PERMISSIONS],
+  ];
+
+  // First organization and admin from ADMIN_EMAIL and ADMIN_PASSWORD
+  // (organization name: ADMIN_ORGANIZATION_NAME, default "DeskPilot").
+  // Safe on every deployment: an existing admin is left untouched.
+  const adminEmail = process.env.ADMIN_EMAIL || undefined;
+  const adminPassword = process.env.ADMIN_PASSWORD || undefined;
+  if (!adminEmail !== !adminPassword) {
+    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set together.');
+  }
+  if (adminEmail && adminPassword) {
+    const orgName = process.env.ADMIN_ORGANIZATION_NAME || 'DeskPilot';
+    const slug = orgName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    const firstOrg = await prisma.organization.upsert({
+      where: { slug },
+      update: { name: orgName },
+      create: { slug, name: orgName },
+    });
+    await upsertOrgRolePermissions(firstOrg.id, rolePermissions);
+
+    const admin = await prisma.user.upsert({
+      where: { email: adminEmail },
+      update: {},
+      create: {
+        email: adminEmail,
+        name: 'Administrator',
+        password: await bcrypt.hash(adminPassword, 10),
+        approved: true,
+        profile_completed: true,
+        permissions: ADMIN_PERMISSIONS,
+      },
+    });
+    await prisma.userRole.upsert({
+      where: {
+        userId_organizationId_roleId: {
+          userId: admin.id,
+          organizationId: firstOrg.id,
+          roleId: adminRole.id,
+        },
+      },
+      update: {},
+      create: {
+        userId: admin.id,
+        organizationId: firstOrg.id,
+        roleId: adminRole.id,
+        permissions: ADMIN_PERMISSIONS,
+      },
+    });
+    console.log(`Seeded admin: ${admin.email} (admin/${firstOrg.slug})`);
+  }
+
   // Demo and test data: only with SEED_DEMO_DATA=true. Never in production.
   if (process.env.SEED_DEMO_DATA === 'true') {
     // 2. Seed Organizations
@@ -110,50 +181,7 @@ async function main() {
 
     // 3. Seed OrgRolePermissions for both organizations
     for (const org of [demoOrg, otherOrg]) {
-      await prisma.orgRolePermission.upsert({
-        where: {
-          organizationId_roleId: {
-            organizationId: org.id,
-            roleId: adminRole.id,
-          },
-        },
-        update: { permissions: ADMIN_PERMISSIONS },
-        create: {
-          organizationId: org.id,
-          roleId: adminRole.id,
-          permissions: ADMIN_PERMISSIONS,
-        },
-      });
-
-      await prisma.orgRolePermission.upsert({
-        where: {
-          organizationId_roleId: {
-            organizationId: org.id,
-            roleId: agentRole.id,
-          },
-        },
-        update: { permissions: AGENT_PERMISSIONS },
-        create: {
-          organizationId: org.id,
-          roleId: agentRole.id,
-          permissions: AGENT_PERMISSIONS,
-        },
-      });
-
-      await prisma.orgRolePermission.upsert({
-        where: {
-          organizationId_roleId: {
-            organizationId: org.id,
-            roleId: customerRole.id,
-          },
-        },
-        update: { permissions: CUSTOMER_PERMISSIONS },
-        create: {
-          organizationId: org.id,
-          roleId: customerRole.id,
-          permissions: CUSTOMER_PERMISSIONS,
-        },
-      });
+      await upsertOrgRolePermissions(org.id, rolePermissions);
     }
 
     // 4. Seed Host-Runtime Contract Users + DeskPilot Demo Preset Users
